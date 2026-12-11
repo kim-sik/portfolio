@@ -84,6 +84,21 @@
       letter-spacing: -0.025em;
     }
 
+    /* 3D 입체 대리석 질감 히어로 타이포그래피 */
+    .ql-marble-3d-text {
+      color: #F2EFE9;
+      background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(20, 18, 16, 0.25) 100%), url('assets/marble_bg.jpg');
+      background-size: cover;
+      background-position: center;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35))
+              drop-shadow(0 3px 0 rgba(34, 30, 26, 0.85))
+              drop-shadow(0 6px 2px rgba(14, 14, 15, 0.75))
+              drop-shadow(0 14px 26px rgba(0, 0, 0, 0.6));
+    }
+
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--accent); }
@@ -169,7 +184,136 @@
       transform: scale(1);
     }
 
-    /* Scroll Reveal */
+    /* =====================================================================
+       Cinematic Curtain Preloader & Scroll-Linked Architectural Motion
+       ===================================================================== */
+    #ql-preloader {
+      clip-path: inset(0 0 0 0);
+      transition: clip-path 0.78s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: clip-path;
+    }
+    #ql-preloader.is-opening {
+      clip-path: inset(0 0 100% 0);
+      pointer-events: none;
+    }
+    #ql-preloader-content.is-fading,
+    #ql-preloader-top.is-fading {
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Hero Curtain Sync: 1.12 -> 1.0 + Ken Burns Cinematic Reel + Text Mask Reveal */
+    #ql-hero-reel,
+    #ql-hero-img {
+      transform: scale(1.12);
+      transition: transform 1.45s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    body.is-hero-ready #ql-hero-reel,
+    body.is-hero-ready #ql-hero-img {
+      transform: scale(1);
+    }
+    .ql-hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: opacity;
+      overflow: hidden;
+    }
+    .ql-hero-slide.is-active {
+      opacity: 1;
+      z-index: 2;
+    }
+    .ql-hero-slide.is-prev {
+      opacity: 0;
+      z-index: 1;
+    }
+    .ql-hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      will-change: transform, filter;
+    }
+    @keyframes ql-kb-pan-right {
+      0% { transform: scale(1.04) translate3d(-3.0%, 0.7%, 0); filter: blur(1.5px) brightness(0.94) contrast(1.02); }
+      20% { filter: blur(0px) brightness(1.03) contrast(1.04) saturate(1.05); }
+      100% { transform: scale(1.15) translate3d(3.0%, -1.0%, 0); filter: blur(0px) brightness(1.01) contrast(1.03) saturate(1.03); }
+    }
+    @keyframes ql-kb-pan-left {
+      0% { transform: scale(1.15) translate3d(3.0%, -0.7%, 0); filter: blur(1.5px) brightness(0.94) contrast(1.02); }
+      20% { filter: blur(0px) brightness(1.03) contrast(1.04) saturate(1.05); }
+      100% { transform: scale(1.04) translate3d(-3.0%, 1.0%, 0); filter: blur(0px) brightness(1.01) contrast(1.03) saturate(1.03); }
+    }
+    @keyframes ql-kb-zoom-in {
+      0% { transform: scale(1.02) translate3d(0, 1.2%, 0); filter: blur(1.5px) brightness(0.94) contrast(1.02); }
+      20% { filter: blur(0px) brightness(1.04) contrast(1.05) saturate(1.06); }
+      100% { transform: scale(1.15) translate3d(0, -1.2%, 0); filter: blur(0px) brightness(1.01) contrast(1.03) saturate(1.03); }
+    }
+    .ql-hero-slide.is-active img.kb-right,
+    .ql-hero-slide.is-prev img.kb-right { animation: ql-kb-pan-right 3.6s linear forwards; }
+    .ql-hero-slide.is-active img.kb-left,
+    .ql-hero-slide.is-prev img.kb-left { animation: ql-kb-pan-left 3.6s linear forwards; }
+    .ql-hero-slide.is-active img.kb-zoom,
+    .ql-hero-slide.is-prev img.kb-zoom { animation: ql-kb-zoom-in 3.6s linear forwards; }
+
+    /* 시네마틱 앰비언트 라이트 & 장면 캡션 부드러운 전환 */
+    @keyframes ql-light-drift {
+      0% { opacity: 0.14; transform: translate3d(-8%, -4%, 0) scale(1); }
+      50% { opacity: 0.30; transform: translate3d(8%, 4%, 0) scale(1.10); }
+      100% { opacity: 0.14; transform: translate3d(-8%, -4%, 0) scale(1); }
+    }
+    #ql-hero-sheen {
+      background:
+        radial-gradient(ellipse 55% 45% at 28% 24%, rgba(212, 190, 152, 0.30) 0%, transparent 68%),
+        radial-gradient(ellipse 45% 40% at 76% 65%, rgba(255, 244, 224, 0.16) 0%, transparent 65%);
+      mix-blend-mode: screen;
+      animation: ql-light-drift 10s ease-in-out infinite;
+      pointer-events: none;
+    }
+    #ql-hero-scene-label {
+      display: inline-block;
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #ql-hero-scene-label.is-swapping {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    @keyframes ql-reel-fill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .ql-reel-seg-fill {
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+    .ql-reel-seg.is-active .ql-reel-seg-fill {
+      animation: ql-reel-fill 2.8s linear forwards;
+    }
+    .ql-reel-seg.is-done .ql-reel-seg-fill {
+      transform: scaleX(1);
+    }
+    .ql-mask-wrap {
+      overflow: hidden;
+    }
+    .ql-mask-inner {
+      transform: translateY(108%);
+      opacity: 0;
+      transition: transform 1.0s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+      will-change: transform, opacity;
+    }
+    body.is-hero-ready .ql-mask-inner {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    body.is-hero-ready .ql-mask-delay-1 { transition-delay: 0.12s; }
+    body.is-hero-ready .ql-mask-delay-2 { transition-delay: 0.24s; }
+    body.is-hero-ready .ql-mask-delay-3 { transition-delay: 0.38s; }
+
+    /* Scroll Reveal + Image Curtain Reveal + Hairline Drawing */
     .ql-reveal {
       opacity: 0;
       transform: translateY(28px);
@@ -178,6 +322,38 @@
     .ql-reveal.is-revealed {
       opacity: 1;
       transform: translateY(0);
+    }
+    .ql-curtain-img {
+      overflow: hidden;
+    }
+    .ql-curtain-img img {
+      clip-path: inset(0 0 100% 0);
+      transform: scale(1.08);
+      transition: clip-path 1.05s cubic-bezier(0.16, 1, 0.3, 1), transform 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: clip-path, transform;
+    }
+    .ql-curtain-img.is-revealed img {
+      clip-path: inset(0 0 0 0);
+      transform: scale(1);
+    }
+    .ql-draw-line {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .ql-draw-line.is-revealed {
+      transform: scaleX(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #ql-preloader { display: none !important; }
+      #ql-hero-img, .ql-mask-inner, .ql-reveal, .ql-curtain-img, .ql-curtain-img img, .ql-draw-line {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        clip-path: inset(0 0 0 0) !important;
+      }
     }
 
     /* 모달 3D 렌더 & 2D 도면 크로스페이드 + 조명 시뮬레이션 */
@@ -277,7 +453,7 @@
       body > *:not(#print-area) {
         display: none !important;
       }
-      #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #panorama-modal, #export-success-modal, #portfolio-mode-toggle-btn, body.is-admin-authorized #portfolio-mode-toggle-btn, .mode-floating-btn { 
+      #web-layout, #ql-preloader, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #panorama-modal, #export-success-modal, #portfolio-mode-toggle-btn, body.is-admin-authorized #portfolio-mode-toggle-btn, .mode-floating-btn { 
         display: none !important; 
       }
       #print-area {
@@ -291,6 +467,23 @@
   </style>
 </head>
 <body class="antialiased font-sans selection:bg-[#9C8765]/20">
+
+  <!-- ⭐️ 건축 커튼 프리로더 (Cinematic Curtain Reveal Preloader) ⭐️ -->
+  <div id="ql-preloader" class="fixed inset-0 z-[9999] bg-[#0E0E0F] text-[#F2EFE9] flex flex-col justify-between p-6 sm:p-12 lg:p-16 select-none" aria-hidden="true">
+    <div id="ql-preloader-top" class="flex items-center justify-between text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.26em] text-[#8E8B84]">
+      <span>SPATIAL ARCHIVE — LOADING</span>
+      <span>KIM MYUNG SIK</span>
+    </div>
+    <div id="ql-preloader-content" class="space-y-5">
+      <div class="flex items-end justify-between gap-4">
+        <span class="text-[11px] font-mono uppercase tracking-[0.22em] text-[#9C8765]">CURATING MONOGRAPH</span>
+        <span id="ql-preloader-counter" class="font-mono text-5xl sm:text-7xl lg:text-8xl font-light tracking-tight tabular-nums leading-none">00</span>
+      </div>
+      <div class="w-full h-[1px] bg-white/10 overflow-hidden">
+        <div id="ql-preloader-bar" class="h-full bg-[#9C8765] origin-left" style="transform: scaleX(0);"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- ========================================== -->
   <!-- ⭐️ 웹 전용 레이아웃 (인쇄 시 완전히 소멸) ⭐️ -->
@@ -358,34 +551,65 @@
       </div>
     </header>
 
-    <!-- ①-B Full-Bleed 100vh Hero -->
+    <!-- ①-B Full-Bleed 100vh Hero (Cinematic Ken Burns Moving Reel) -->
     <section id="web-hero-section" class="relative w-full h-[100vh] min-h-[640px] overflow-hidden bg-[#0E0E0F]">
-      <img
-        src="assets/renders/03_향수 팝업스토어/05_메인전시.jpg"
-        alt="Quiet Luxury Spatial Design Hero"
-        class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
-      />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0E0E0F]/85 via-[#0E0E0F]/20 to-[#0E0E0F]/45"></div>
+      <div id="ql-hero-reel" class="absolute inset-0">
+        <div class="ql-hero-slide is-active" data-project="proj-03-perfume" data-label="03 · 향수 팝업스토어 — 메인 전시">
+          <img src="assets/renders/03_향수 팝업스토어/05_메인전시.jpg" alt="향수 팝업스토어 메인 전시" class="kb-right" />
+        </div>
+        <div class="ql-hero-slide" data-project="proj-01-bakery" data-label="01 · 베이커리 카페 — 메인 쇼케이스">
+          <img src="assets/renders/01_베이커리 카페/02_베이커리 진열대.jpg" alt="베이커리 카페 진열대" class="kb-left" />
+        </div>
+        <div class="ql-hero-slide" data-project="proj-02-boutique" data-label="02 · 여성 의류 매장 — 1층 전경">
+          <img src="assets/renders/02_의류매장/05_1층 전경.jpg" alt="여성 의류 매장 1층 전경" class="kb-zoom" />
+        </div>
+        <div class="ql-hero-slide" data-project="proj-03-perfume" data-label="03 · 향수 팝업스토어 — 갤러리 입구">
+          <img src="assets/renders/03_향수 팝업스토어/01_입구.jpg" alt="향수 팝업스토어 입구" class="kb-left" />
+        </div>
+        <div class="ql-hero-slide" data-project="proj-01-bakery" data-label="01 · 베이커리 카페 — 라운지 &amp; 좌석">
+          <img src="assets/renders/01_베이커리 카페/04_다인석.jpg" alt="베이커리 카페 다인석" class="kb-right" />
+        </div>
+        <div class="ql-hero-slide" data-project="proj-02-boutique" data-label="02 · 여성 의류 매장 — 버건디 진열대">
+          <img src="assets/renders/02_의류매장/02_가방 진열대.jpg" alt="여성 의류 매장 가방 진열대" class="kb-zoom" />
+        </div>
+      </div>
+      <div id="ql-hero-sheen" class="absolute inset-0 z-[3]"></div>
+      <div class="absolute inset-0 z-[4] bg-gradient-to-t from-[#0E0E0F]/85 via-[#0E0E0F]/20 to-[#0E0E0F]/45 pointer-events-none"></div>
 
       <div class="relative z-10 h-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pb-10 sm:pb-16 pt-28 flex flex-col justify-end">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 text-[#F2EFE9]">
           <div class="max-w-3xl space-y-4">
-            <div id="web-hero-badge" class="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.26em] text-[#C5B08E]">
-              <span>SPATIAL DESIGNER · ARCHIVE 2026</span>
+            <div class="ql-mask-wrap">
+              <div id="web-hero-badge" class="ql-mask-inner ql-mask-delay-1 inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.26em] text-[#C5B08E]">
+                <span>SPATIAL DESIGNER · ARCHIVE 2026</span>
+              </div>
             </div>
-            <h1 class="font-display text-5xl sm:text-7xl lg:text-[5.5rem] leading-[0.98] tracking-[-0.02em] font-light">
-              <span id="web-hero-title1">Quiet</span>
-              <span id="web-hero-title2" class="italic font-normal block sm:inline text-[#C5B08E]">Architecture</span>
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.75rem] leading-[1.08] tracking-[0.04em] font-semibold uppercase">
+              <span class="ql-mask-wrap block"><span id="web-hero-title1" class="ql-marble-3d-text ql-mask-inner ql-mask-delay-1 block">SPATIAL DESIGN &amp;</span></span>
+              <span class="ql-mask-wrap block"><span id="web-hero-title2" class="ql-marble-3d-text ql-mask-inner ql-mask-delay-2 block">INTERIOR ARCHITECTURE</span></span>
             </h1>
-            <p id="web-hero-desc" class="text-sm sm:text-base font-light text-[#F2EFE9]/80 max-w-xl leading-relaxed break-keep">
-              여백과 빛의 밀도로 완성하는 상업 공간의 정적 미학 — 신입 실내건축 디자이너 김명식 포트폴리오
-            </p>
+            <div class="ql-mask-wrap">
+              <p id="web-hero-desc" class="ql-mask-inner ql-mask-delay-3 text-sm sm:text-base font-light text-[#F2EFE9]/80 max-w-xl leading-relaxed break-keep">
+                여백과 빛의 밀도로 완성하는 상업 공간의 정적 미학 — 신입 실내건축 디자이너 김명식 포트폴리오
+              </p>
+            </div>
           </div>
 
           <div class="flex flex-col items-start lg:items-end gap-3 text-[11px] font-mono uppercase tracking-[0.2em] text-[#F2EFE9]/75">
-            <span>AutoCAD · SketchUp · D5 Render</span>
-            <span class="text-[#C5B08E]">SELECTED MONOGRAPH 01 — 03</span>
-            <a href="#portfolio" class="mt-2 inline-flex items-center gap-3 pb-1 border-b border-[#C5B08E]/60 text-[#F2EFE9] hover:text-[#C5B08E] transition-colors">
+            <button
+              type="button"
+              id="ql-hero-scene-btn"
+              onclick="openActiveHeroProject()"
+              class="text-left lg:text-right text-[11px] font-mono tracking-[0.14em] text-[#F2EFE9]/90 hover:text-[#C5B08E] transition-colors cursor-pointer"
+              title="현재 재생 중인 작품 상세 보기"
+            >
+              <span id="ql-hero-scene-label">03 · 향수 팝업스토어 — 메인 전시</span> ↗
+            </button>
+            <div id="ql-hero-reel-dots" class="flex items-center gap-1.5 w-44 sm:w-52">
+              <!-- JS로 6개 타임라인 바 생성 -->
+            </div>
+            <span class="text-[#C5B08E] pt-1">AutoCAD · SketchUp · D5 Render</span>
+            <a href="#portfolio" class="mt-1 inline-flex items-center gap-3 pb-1 border-b border-[#C5B08E]/60 text-[#F2EFE9] hover:text-[#C5B08E] transition-colors">
               <span>Explore Works</span>
               <span>↓</span>
             </a>
@@ -431,32 +655,34 @@
         <!-- Asymmetric Editorial Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <!-- Left 4:5 Vertical Close-up -->
-          <div class="lg:col-span-5 space-y-4 ql-reveal cursor-pointer group" onclick="openModal('proj-01-bakery', 'render', 1)">
-            <div class="aspect-[4/5] overflow-hidden ql-bg">
-              <img src="assets/renders/01_베이커리 카페/02_베이커리 진열대.jpg" alt="Bakery Cafe Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" />
+          <div class="lg:col-span-5 space-y-4 cursor-pointer group" data-parallax="24" onclick="openModal('proj-01-bakery', 'render', 1)">
+            <div class="aspect-[4/5] overflow-hidden ql-bg ql-curtain-img">
+              <img src="assets/renders/01_베이커리 카페/02_베이커리 진열대.jpg" alt="Bakery Cafe Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03]" />
             </div>
-            <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] ql-muted pt-1">
+            <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] ql-muted pt-1 ql-reveal">
               <span>PLATE 01 — BAKERY CAFE</span>
               <span class="ql-accent">4:5 DETAIL</span>
             </div>
           </div>
 
           <!-- Right Pull-quote + 16:9 Wide Panorama -->
-          <div class="lg:col-span-7 space-y-14 lg:pt-12">
-            <blockquote class="ql-reveal py-8 sm:py-12 ql-hairline ql-hairline-t">
+          <div class="lg:col-span-7 space-y-14 lg:pt-12" data-parallax="-20">
+            <blockquote class="ql-reveal">
+              <div class="h-[1px] bg-[var(--hairline)] ql-draw-line mb-8 sm:mb-12"></div>
               <p class="ql-kr-serif text-xl sm:text-2xl lg:text-[1.75rem] leading-[1.58] ql-text font-normal break-keep">
-                “화려함보다 중요한 것은 사람이 편하게 움직이는 동선과 여백의 균형입니다. 머무는 사람이 자연스럽게 공간을 신뢰할 수 있도록 기본부터 꼼꼼하게 설계합니다.”
+                “좋은 공간은 설명하지 않아도 자연스럽게 발걸음을 이끕니다. 머무는 이의 시선 높이와 동선의 흐름을 먼저 읽고, 브랜드의 결이 스며드는 장면을 구축합니다.”
               </p>
               <footer class="mt-6 text-[11px] font-mono uppercase tracking-[0.22em] ql-muted">
                 — KIM MYUNG SIK, DESIGN NOTE
               </footer>
+              <div class="h-[1px] bg-[var(--hairline)] ql-draw-line mt-8 sm:mt-12"></div>
             </blockquote>
 
-            <div class="space-y-4 ql-reveal cursor-pointer group" onclick="openModal('proj-02-boutique', 'render', 0)">
-              <div class="aspect-[16/9] overflow-hidden ql-bg">
-                <img src="assets/renders/02_의류매장/01_입구.jpg" alt="Womenswear Boutique Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" />
+            <div class="space-y-4 cursor-pointer group" onclick="openModal('proj-02-boutique', 'render', 0)">
+              <div class="aspect-[16/9] overflow-hidden ql-bg ql-curtain-img">
+                <img src="assets/renders/02_의류매장/01_입구.jpg" alt="Womenswear Boutique Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03]" />
               </div>
-              <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] ql-muted pt-1">
+              <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] ql-muted pt-1 ql-reveal">
                 <span>PLATE 02 — WOMENSWEAR BOUTIQUE FACADE</span>
                 <span class="ql-accent">16:9 WIDE</span>
               </div>
@@ -466,11 +692,11 @@
 
         <!-- Secondary Asymmetric Row -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-6">
-          <div class="lg:col-span-7 space-y-4 ql-reveal cursor-pointer group" onclick="openModal('proj-03-perfume', 'render', 0)">
-            <div class="aspect-[16/9] overflow-hidden ql-bg">
-              <img src="assets/renders/03_향수 팝업스토어/01_입구.jpg" alt="Perfume Pop-up Store Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" />
+          <div class="lg:col-span-7 space-y-4 cursor-pointer group" data-parallax="16" onclick="openModal('proj-03-perfume', 'render', 0)">
+            <div class="aspect-[16/9] overflow-hidden ql-bg ql-curtain-img">
+              <img src="assets/renders/03_향수 팝업스토어/01_입구.jpg" alt="Perfume Pop-up Store Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03]" />
             </div>
-            <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] ql-muted pt-1">
+            <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] ql-muted pt-1 ql-reveal">
               <span>PLATE 03 — PERFUME POP-UP STORE</span>
               <span class="ql-accent">16:9 EXHIBITION</span>
             </div>
@@ -497,12 +723,12 @@
       <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div class="lg:col-span-4 ql-reveal space-y-5">
-            <span class="text-[11px] font-mono uppercase tracking-[0.26em] ql-accent block">03 / ARCHITECTURAL PROFILE</span>
-            <p class="font-display text-2xl sm:text-3xl font-light ql-text leading-snug">
-              Spatial Designer <br /><span class="italic ql-muted">&amp; Interior Architect</span>
+            <span class="text-[11px] font-mono tracking-[0.18em] ql-accent block">03 / 디자이너 프로필</span>
+            <p class="ql-kr-serif text-2xl sm:text-3xl font-medium ql-text leading-snug break-keep">
+              공간 디자이너 <br /><span class="font-normal ql-muted">&amp; 실내건축 설계</span>
             </p>
-            <p class="text-xs font-mono uppercase tracking-[0.18em] ql-muted pt-2">
-              UIJEONGBU · SEOUL METROPOLITAN AREA
+            <p class="text-xs font-mono tracking-[0.12em] ql-muted pt-2">
+              경기도 의정부 · 서울 수도권
             </p>
           </div>
 
@@ -597,9 +823,6 @@
           <span id="modal-header-seq-mobile" class="text-[11px] font-mono ql-muted sm:hidden">1 / 5</span>
         </div>
         <div class="flex items-center gap-3">
-          <button id="modal-btn-vr-tour" type="button" onclick="if(currentActiveProject) openPanoramaModal(currentActiveProject.id)" class="hidden px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-[0.18em] border border-[var(--accent)] ql-accent hover:bg-[var(--accent)] hover:text-white transition-colors cursor-pointer">
-            360° VR TOUR
-          </button>
           <button onclick="closeModal()" class="text-[11px] font-mono uppercase tracking-[0.2em] px-4 py-1.5 border border-current/25 hover:border-current transition-colors cursor-pointer">
             CLOSE (ESC)
           </button>
@@ -642,7 +865,7 @@
 
           <!-- 3D / 2D Quick Toolbar & Sequence -->
           <div class="flex items-center justify-between gap-3 ql-hairline pb-3 pt-1 flex-wrap">
-            <div class="flex items-center gap-4">
+            <div class="flex flex-wrap items-center gap-3">
               <button id="modal-btn-type-3d" type="button" onclick="jumpToMediaType('3d')" class="flex items-center gap-2 px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.14em] transition-all bg-[var(--text)] text-[var(--bg)] cursor-pointer">
                 <span>3D Renders</span>
                 <span id="modal-badge-count-3d" class="text-[10px] opacity-75">2</span>
@@ -650,6 +873,9 @@
               <button id="modal-btn-type-2d" type="button" onclick="jumpToMediaType('2d')" class="flex items-center gap-2 px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.14em] transition-all border border-current/25 ql-muted hover:text-[var(--text)] cursor-pointer">
                 <span>2D CAD</span>
                 <span id="modal-badge-count-2d" class="text-[10px] opacity-75">3</span>
+              </button>
+              <button id="modal-btn-vr-tour" type="button" onclick="if(currentActiveProject) openPanoramaModal(currentActiveProject.id)" class="hidden flex items-center gap-2 px-4 py-1.5 text-[11px] font-mono tracking-[0.12em] bg-[var(--accent)] text-white hover:opacity-90 transition-opacity cursor-pointer">
+                <span>360° VR 공간 둘러보기 ↗</span>
               </button>
             </div>
 
@@ -712,8 +938,8 @@
               <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] ql-accent">Architectural Specifications</h4>
               <div class="space-y-2.5 text-xs font-mono">
                 <div class="flex justify-between py-1.5 ql-hairline"><span class="ql-muted">AREA / SCALE</span><span id="modal-area" class="ql-text"></span></div>
-                <div class="flex justify-between py-1.5 ql-hairline"><span class="ql-muted">CEILING HEIGHT (CH)</span><span id="modal-ch" class="ql-text">CH 2,850 – 3,400mm</span></div>
-                <div class="flex justify-between py-1.5 ql-hairline"><span class="ql-muted">EYE LEVEL (EL)</span><span id="modal-el" class="ql-text">EL +1,550mm</span></div>
+                <div class="flex justify-between py-1.5 ql-hairline"><span class="ql-muted">CEILING HEIGHT (CH)</span><span id="modal-ch" class="ql-text">CH 3,000mm</span></div>
+                <div class="flex justify-between py-1.5 ql-hairline"><span class="ql-muted">EYE LEVEL (EL)</span><span id="modal-el" class="ql-text">EL +1,350mm</span></div>
                 <div class="flex justify-between py-1.5 ql-hairline"><span class="ql-muted">YEAR / DURATION</span><span id="modal-year" class="ql-text"></span></div>
                 <div class="flex justify-between py-1.5 ql-hairline"><span class="ql-muted">TYPOLOGY</span><span id="modal-location" class="ql-text"></span></div>
               </div>
@@ -722,7 +948,7 @@
             <!-- Material Palette Swatches -->
             <div class="space-y-3">
               <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] ql-accent">Material &amp; Finish Palette</h4>
-              <div id="modal-material-swatches" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+              <div id="modal-material-swatches" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
               <div id="modal-materials" class="flex flex-wrap gap-1.5 pt-1"></div>
             </div>
 
@@ -1936,8 +2162,8 @@
 
     const DEFAULT_LANDING_DATA = {
   "heroBadge": "Junior Interior Architect & Spatial Designer Portfolio",
-  "heroTitleLine1": "Logic in Design,",
-  "heroTitleLine2": "Precision in Drafting.",
+  "heroTitleLine1": "SPATIAL DESIGN &",
+  "heroTitleLine2": "INTERIOR ARCHITECTURE",
   "heroDesc": "배움의 의지가 있는 성실한 신입 인테리어",
   "projectSectionTitle": "Selected Masterpieces",
   "projectSectionBadge": "Core Works",
@@ -1959,7 +2185,7 @@
     "categoryName": "상업 · 베이커리 카페",
     "title": "베이커리 카페",
     "designer": "김명식",
-    "year": "",
+    "year": "120시간",
     "area": "",
     "location": "상업 공간 · 베이커리 카페",
     "tools": [
@@ -2044,7 +2270,7 @@
     "title": "여성 의류 매장",
     "panorama": "assets/renders/02_의류매장/백화점 다이나믹.jpg",
     "designer": "김명식",
-    "year": "",
+    "year": "120시간",
     "area": "",
     "location": "상업 공간 · 여성 의류 및 잡화 부티크",
     "tools": [
@@ -2141,7 +2367,7 @@
     "categoryName": "상업 · 팝업스토어",
     "title": "향수 팝업스토어",
     "designer": "김명식",
-    "year": "",
+    "year": "240시간",
     "area": "330.58㎡ (100py)",
     "location": "남성 브랜드 향수 팝업스토어",
     "tools": [
@@ -2390,15 +2616,6 @@
 
               <div class="flex flex-wrap lg:justify-end items-center gap-3 text-[11px] font-mono uppercase tracking-[0.16em]">
                 <span class="ql-muted">${rendersCount} Renders · ${activeDrawings.length} CAD</span>
-                ${p.panorama ? `
-                  <button
-                    type="button"
-                    onclick="event.stopPropagation(); openPanoramaModal('${p.id}')"
-                    class="px-2.5 py-1 border border-[var(--accent)] ql-accent hover:bg-[var(--accent)] hover:text-white transition-colors cursor-pointer"
-                  >
-                    360° VR
-                  </button>
-                ` : ''}
                 <span class="ql-accent group-hover:translate-x-1 transition-transform">Monograph →</span>
               </div>
 
@@ -2421,11 +2638,21 @@
     }
 
     function initScrollReveal() {
-      const targets = document.querySelectorAll('.ql-reveal');
-      if (!('IntersectionObserver' in window)) {
+      const targets = document.querySelectorAll('.ql-reveal, .ql-curtain-img, .ql-draw-line');
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         targets.forEach(el => el.classList.add('is-revealed'));
         return;
       }
+      const revealIfVisible = () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        targets.forEach(el => {
+          if (el.classList.contains('is-revealed')) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= vh + 80) {
+            el.classList.add('is-revealed');
+          }
+        });
+      };
       const obs = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -2433,8 +2660,10 @@
             obs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.08 });
+      }, { threshold: 0.01, rootMargin: '80px 0px' });
       targets.forEach(el => obs.observe(el));
+      window.addEventListener('scroll', revealIfVisible, { passive: true });
+      revealIfVisible();
     }
 
     function attachSpatial3DTilt() {
@@ -3677,10 +3906,12 @@
       if (badgeEl) {
         badgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-600"></span><span>${LANDING_DATA.heroBadge || 'Junior Interior Architect & Spatial Designer Portfolio'}</span>`;
       }
+      if (LANDING_DATA.heroTitleLine1 === 'Logic in Design,') LANDING_DATA.heroTitleLine1 = 'SPATIAL DESIGN &';
+      if (LANDING_DATA.heroTitleLine2 === 'Precision in Drafting.') LANDING_DATA.heroTitleLine2 = 'INTERIOR ARCHITECTURE';
       const title1El = document.getElementById('web-hero-title1');
-      if (title1El) title1El.innerText = LANDING_DATA.heroTitleLine1 || 'Logic in Design,';
+      if (title1El) title1El.innerText = LANDING_DATA.heroTitleLine1 || 'SPATIAL DESIGN &';
       const title2El = document.getElementById('web-hero-title2');
-      if (title2El) title2El.innerText = LANDING_DATA.heroTitleLine2 || 'Precision in Drafting.';
+      if (title2El) title2El.innerText = LANDING_DATA.heroTitleLine2 || 'INTERIOR ARCHITECTURE';
 
       const descEl = document.getElementById('web-hero-desc');
       if (descEl) descEl.innerText = LANDING_DATA.heroDesc || '';
@@ -3885,23 +4116,34 @@
         <span class="px-2.5 py-1 text-[11px] font-mono ql-bg-sub ql-muted">${m}</span>
       `).join('');
 
-      // Material Palette Swatches
+      // Material Palette Swatches (작품별 실제 마감재 색상/질감 매칭)
       const swatchEl = document.getElementById('modal-material-swatches');
       if (swatchEl) {
-        const resolveSwatchColor = (label) => {
+        const resolveSwatchStyle = (label) => {
           const s = label.toLowerCase();
-          if (s.includes('우드') || s.includes('오크') || s.includes('월넛') || s.includes('wood') || s.includes('목')) return '#B69470';
-          if (s.includes('브론즈') || s.includes('황동') || s.includes('골드') || s.includes('메탈') || s.includes('스틸')) return '#9C8765';
-          if (s.includes('유리') || s.includes('미러') || s.includes('glass') || s.includes('mirror')) return '#CBD5E1';
-          if (s.includes('대리석') || s.includes('석회') || s.includes('라임') || s.includes('스톤') || s.includes('stone')) return '#DFDAD0';
-          if (s.includes('콘크리트') || s.includes('노출') || s.includes('미장')) return '#8E8B84';
-          if (s.includes('블랙') || s.includes('흑') || s.includes('black')) return '#242423';
-          return '#C8BEB0';
+          if (s.includes('orange') || s.includes('오렌지')) return 'background: #EA580C;';
+          if (s.includes('burgundy') || s.includes('버건디')) return 'background: linear-gradient(135deg, #721C29 0%, #4A0E17 100%);';
+          if (s.includes('terrazzo') || s.includes('테라조')) return 'background: radial-gradient(circle at 28% 32%, #4B5563 1.5px, transparent 2px), radial-gradient(circle at 72% 68%, #D1D5DB 1.5px, transparent 2px), radial-gradient(circle at 55% 25%, #EA580C 1.2px, transparent 1.8px), #9CA0A4;';
+          if (s.includes('dark gray') || s.includes('dark grey') || s.includes('다크 그레이')) return 'background: #3B3E42;';
+          if (s.includes('dark concrete') || s.includes('콘크리트')) return 'background: linear-gradient(135deg, #525558 0%, #3A3D40 100%);';
+          if (s.includes('black mirror') || s.includes('블랙 미러')) return 'background: linear-gradient(135deg, #0E0E10 0%, #27272A 48%, #FDE68A 50%, #111113 52%, #0E0E10 100%);';
+          if (s.includes('black marble') || s.includes('블랙 마블') || s.includes('블랙 대리석')) return 'background: linear-gradient(125deg, #18181B 42%, rgba(244,244,245,0.35) 45%, #111113 48%);';
+          if (s.includes('white marble') || s.includes('화이트 마블') || s.includes('화이트 대리석')) return 'background: linear-gradient(125deg, #F6F5F1 40%, rgba(161,161,170,0.35) 44%, #EFECE6 48%);';
+          if (s.includes('hexagon marble') || s.includes('육각 대리석')) return 'background: linear-gradient(135deg, #F4EFE6 0%, #E5DEC9 100%);';
+          if (s.includes('beige') || s.includes('베이지')) return 'background: #E4DBC6;';
+          if (s.includes('smoked glass') || s.includes('스모크') || s.includes('유리')) return 'background: linear-gradient(135deg, #64748B 0%, #334155 100%);';
+          if (s.includes('led') || s.includes('조명') || s.includes('라이트')) return 'background: radial-gradient(circle, #FFFBEB 0%, #FCD34D 65%, #D97706 100%); box-shadow: 0 0 8px rgba(251, 191, 36, 0.45);';
+          if (s.includes('우드') || s.includes('오크') || s.includes('월넛') || s.includes('wood') || s.includes('목')) return 'background: #B69470;';
+          if (s.includes('브론즈') || s.includes('황동') || s.includes('골드') || s.includes('메탈') || s.includes('스틸')) return 'background: #9C8765;';
+          if (s.includes('대리석') || s.includes('석회') || s.includes('라임') || s.includes('스톤') || s.includes('stone')) return 'background: #DFDAD0;';
+          if (s.includes('블랙') || s.includes('흑') || s.includes('black')) return 'background: #1C1C1E;';
+          if (s.includes('레드') || s.includes('red')) return 'background: #991B1B;';
+          return 'background: #C8BEB0;';
         };
         swatchEl.innerHTML = (p.materials || []).slice(0, 6).map(m => `
-          <div class="flex items-center gap-2.5 p-2 border border-[var(--hairline)]">
-            <span class="w-6 h-6 shrink-0 border border-black/10" style="background-color: ${resolveSwatchColor(m)}"></span>
-            <span class="text-[10px] font-mono ql-text truncate" title="${m}">${m}</span>
+          <div class="flex items-center gap-3 p-2.5 border border-[var(--hairline)]">
+            <span class="w-6 h-6 shrink-0 border border-black/15" style="${resolveSwatchStyle(m)}"></span>
+            <span class="text-[11px] font-mono ql-text leading-tight" title="${m}">${m}</span>
           </div>
         `).join('');
       }
@@ -8452,10 +8694,197 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       onScroll();
     }
 
+    function initCinematicPreloader() {
+      const preloader = document.getElementById('ql-preloader');
+      const counter = document.getElementById('ql-preloader-counter');
+      const bar = document.getElementById('ql-preloader-bar');
+      const content = document.getElementById('ql-preloader-content');
+      const top = document.getElementById('ql-preloader-top');
+
+      const finishReveal = () => {
+        document.body.classList.add('is-hero-ready');
+        document.body.style.overflow = '';
+        if (preloader) {
+          setTimeout(() => { preloader.style.display = 'none'; }, 820);
+        }
+      };
+
+      if (!preloader || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (preloader) preloader.style.display = 'none';
+        document.body.classList.add('is-hero-ready');
+        return;
+      }
+
+      document.body.style.overflow = 'hidden';
+      const duration = 560; // 00 -> 100ms fast easeOutExpo so total reveal stays <= 1.35s
+      const start = performance.now();
+      const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+      const step = (now) => {
+        const elapsed = now - start;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = easeOutExpo(progress);
+        const val = Math.round(eased * 100);
+        if (counter) counter.innerText = String(val).padStart(2, '0');
+        if (bar) bar.style.transform = `scaleX(${eased.toFixed(4)})`;
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          if (content) content.classList.add('is-fading');
+          if (top) top.classList.add('is-fading');
+          setTimeout(() => {
+            preloader.classList.add('is-opening');
+            finishReveal();
+          }, 120);
+        }
+      };
+      requestAnimationFrame(step);
+    }
+
+    function initScrollParallax() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const items = Array.from(document.querySelectorAll('[data-parallax]'));
+      if (!items.length) return;
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        if (window.innerWidth < 768) {
+          items.forEach(el => { el.style.transform = ''; });
+          return;
+        }
+        const vh = window.innerHeight;
+        items.forEach(el => {
+          const speed = parseFloat(el.getAttribute('data-parallax') || '0');
+          const rect = el.getBoundingClientRect();
+          const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+          const y = Math.max(-40, Math.min(40, centerOffset * speed));
+          el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+        });
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }, { passive: true });
+      update();
+    }
+
+    let heroReelIdx = 0;
+    let heroReelTimer = null;
+    function openActiveHeroProject() {
+      const slides = document.querySelectorAll('#ql-hero-reel .ql-hero-slide');
+      const cur = slides[heroReelIdx];
+      const pid = cur ? cur.getAttribute('data-project') : null;
+      if (pid && typeof openModal === 'function') openModal(pid, 'render', 0);
+    }
+
+    function initHeroCinematicReel() {
+      const slides = Array.from(document.querySelectorAll('#ql-hero-reel .ql-hero-slide'));
+      const dotsWrap = document.getElementById('ql-hero-reel-dots');
+      const labelEl = document.getElementById('ql-hero-scene-label');
+      if (!slides.length) return;
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (dotsWrap) {
+        dotsWrap.innerHTML = slides.map((_, i) => `
+          <button type="button" data-idx="${i}" class="ql-reel-seg flex-1 h-[2px] bg-white/25 overflow-hidden cursor-pointer py-1 -my-1 bg-clip-content" aria-label="Scene ${i + 1}">
+            <span class="ql-reel-seg-fill block w-full h-full bg-[#C5B08E]"></span>
+          </button>
+        `).join('');
+        dotsWrap.querySelectorAll('.ql-reel-seg').forEach(btn => {
+          btn.addEventListener('click', () => {
+            goToSlide(parseInt(btn.getAttribute('data-idx'), 10));
+          });
+        });
+      }
+
+      const goToSlide = (nextIdx) => {
+        const prevIdx = heroReelIdx;
+        heroReelIdx = (nextIdx + slides.length) % slides.length;
+        slides.forEach((s, i) => {
+          s.classList.remove('is-active', 'is-prev');
+          if (i === prevIdx && prevIdx !== heroReelIdx) s.classList.add('is-prev');
+          if (i === heroReelIdx) {
+            const img = s.querySelector('img');
+            if (img && !reduced) {
+              img.style.animation = 'none';
+              void img.offsetWidth;
+              img.style.animation = '';
+            }
+            s.classList.add('is-active');
+          }
+        });
+        if (labelEl) {
+          const nextText = slides[heroReelIdx].getAttribute('data-label') || '';
+          labelEl.classList.add('is-swapping');
+          setTimeout(() => {
+            labelEl.innerText = nextText;
+            labelEl.classList.remove('is-swapping');
+          }, 220);
+        }
+        if (dotsWrap) {
+          dotsWrap.querySelectorAll('.ql-reel-seg').forEach((seg, i) => {
+            seg.classList.remove('is-active', 'is-done');
+            if (i < heroReelIdx) seg.classList.add('is-done');
+            else if (i === heroReelIdx) {
+              const fill = seg.querySelector('.ql-reel-seg-fill');
+              if (fill) {
+                fill.style.animation = 'none';
+                void fill.offsetWidth;
+                fill.style.animation = '';
+              }
+              seg.classList.add('is-active');
+            }
+          });
+        }
+        if (heroReelTimer) clearInterval(heroReelTimer);
+        if (!reduced) {
+          heroReelTimer = setInterval(() => goToSlide(heroReelIdx + 1), 2800);
+        }
+      };
+
+      // 마우스 움직임에 반응하는 미세 3D 공간 깊이감 + 틸트 (PC 전용)
+      const heroSec = document.getElementById('web-hero-section');
+      const reelEl = document.getElementById('ql-hero-reel');
+      if (heroSec && reelEl && !reduced) {
+        let hx = 0, hy = 0, tx = 0, ty = 0;
+        let rx = 0, ry = 0, trx = 0, try_ = 0;
+        heroSec.addEventListener('mousemove', (e) => {
+          if (window.innerWidth < 768) return;
+          const r = heroSec.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          tx = nx * -24;
+          ty = ny * -15;
+          try_ = nx * 2.2;
+          trx = ny * -1.6;
+        }, { passive: true });
+        heroSec.addEventListener('mouseleave', () => { tx = 0; ty = 0; trx = 0; try_ = 0; });
+        const heroTick = () => {
+          if (document.body.classList.contains('is-hero-ready')) {
+            hx += (tx - hx) * 0.06;
+            hy += (ty - hy) * 0.06;
+            rx += (trx - rx) * 0.06;
+            ry += (try_ - ry) * 0.06;
+            reelEl.style.transform = `perspective(1200px) translate3d(${hx.toFixed(2)}px, ${hy.toFixed(2)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(1.04)`;
+          }
+          requestAnimationFrame(heroTick);
+        };
+        requestAnimationFrame(heroTick);
+      }
+
+      goToSlide(0);
+    }
+
     // 초기화 실행
+    initCinematicPreloader();
+    initHeroCinematicReel();
     initGalleryTheme();
     initHeaderScroll();
     initScrollReveal();
+    initScrollParallax();
     initMagneticPreview();
     initPortfolioMode();
   </script>
