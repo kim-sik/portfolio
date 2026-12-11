@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&family=Playfair+Display:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Pannellum 360 VR Panorama Viewer -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -87,13 +90,76 @@
         opacity: 1;
       }
     }
-    /* ⭐️ 웜 에디토리얼 레이아웃 테마 스타일 ⭐️ */
+    /* ⭐️ 4종 밝은 톤(인쇄 안전) 포트폴리오 레이아웃 테마 스타일 ⭐️ */
     body[data-layout="warm-editorial"] { background-color: #f6f1ea !important; color: #292524 !important; }
     body[data-layout="warm-editorial"] header { background-color: rgba(246, 241, 234, 0.94) !important; border-color: #dfd3c3 !important; }
     body[data-layout="warm-editorial"] #portfolio { background-color: #efe7dc !important; border-color: #dfd3c3 !important; }
     body[data-layout="warm-editorial"] #designer-profile { background-color: #f6f1ea !important; border-color: #dfd3c3 !important; }
     body[data-layout="warm-editorial"] #designer-profile > div > div { background-color: #fbf8f3 !important; border-color: #dfd3c3 !important; }
     body[data-layout="warm-editorial"] .portfolio-card { background-color: #fbf8f3 !important; border-color: #dfd3c3 !important; }
+
+    /* 2. 웜 에디토리얼 미니멀 (베이지 + 테두리 제거) */
+    body[data-layout="warm-minimal"] { background-color: #f6f1ea !important; color: #292524 !important; }
+    body[data-layout="warm-minimal"] header { background-color: rgba(246, 241, 234, 0.94) !important; border-color: #dfd3c3 !important; }
+    body[data-layout="warm-minimal"] #portfolio { background-color: #f6f1ea !important; border-color: #dfd3c3 !important; }
+    body[data-layout="warm-minimal"] #designer-profile { background-color: #efe7dc !important; border-color: #dfd3c3 !important; }
+    body[data-layout="warm-minimal"] #designer-profile > div > div { background-color: #fbf8f3 !important; border: none !important; border-top: 1px solid #8c7a6b !important; }
+    body[data-layout="warm-minimal"] .portfolio-card { background-color: transparent !important; border: none !important; border-top: 1px solid #8c7a6b !important; border-radius: 0 !important; box-shadow: none !important; padding-top: 1.5rem; }
+
+    /* 3. 스위스 모노그래프 (순백색 + 넓은 여백 + 1px 선) */
+    body[data-layout="swiss-monograph"] { background-color: #ffffff !important; color: #18181b !important; }
+    body[data-layout="swiss-monograph"] header { background-color: rgba(255, 255, 255, 0.96) !important; border-bottom: 1px solid #e4e4e7 !important; }
+    body[data-layout="swiss-monograph"] #web-hero-section { padding-top: 6rem !important; padding-bottom: 5rem !important; }
+    body[data-layout="swiss-monograph"] #portfolio { background-color: #ffffff !important; border-top: 1px solid #d4d4d8 !important; padding-top: 6rem !important; padding-bottom: 6rem !important; }
+    body[data-layout="swiss-monograph"] #designer-profile { background-color: #fafafa !important; border-top: 1px solid #d4d4d8 !important; }
+    body[data-layout="swiss-monograph"] #designer-profile > div > div { background-color: #ffffff !important; border: none !important; border-top: 1px solid #18181b !important; border-bottom: 1px solid #e4e4e7 !important; }
+    body[data-layout="swiss-monograph"] .portfolio-card { background-color: transparent !important; border: none !important; border-top: 1px solid #18181b !important; border-radius: 0 !important; box-shadow: none !important; padding-top: 1.5rem; }
+
+    /* 4. 화이트 마블 스튜디오 (화이트 & 블랙 결 대리석 질감) */
+    body[data-layout="marble-studio"] {
+      background-color: #ffffff !important;
+      background-image: url('assets/marble_bg.jpg') !important;
+      background-size: cover !important;
+      background-position: center !important;
+      background-attachment: fixed !important;
+      color: #1c1917 !important;
+    }
+    body[data-layout="marble-studio"] header { background-color: rgba(255, 255, 255, 0.88) !important; border-color: #d6d3d1 !important; }
+    body[data-layout="marble-studio"] #portfolio { background-color: transparent !important; border-color: #d6d3d1 !important; }
+    body[data-layout="marble-studio"] #designer-profile { background-color: transparent !important; border-color: #d6d3d1 !important; }
+    body[data-layout="marble-studio"] #designer-profile > div > div { background-color: rgba(255, 255, 255, 0.94) !important; border-color: #d6d3d1 !important; }
+    body[data-layout="marble-studio"] .portfolio-card { background-color: rgba(255, 255, 255, 0.94) !important; border-color: #d6d3d1 !important; box-shadow: 0 4px 20px rgba(28, 25, 23, 0.04) !important; }
+
+    /* 5. 3D 전시 패널 (화이트 블랙마블 + 입체 스튜디오) */
+    body[data-layout="spatial-3d"] {
+      background-color: #ffffff !important;
+      background-image: url('assets/marble_bg.jpg') !important;
+      background-size: cover !important;
+      background-position: center !important;
+      background-attachment: fixed !important;
+      color: #18181b !important;
+    }
+    body[data-layout="spatial-3d"] header { background-color: rgba(255, 255, 255, 0.88) !important; border-color: #e4e4e7 !important; }
+    body[data-layout="spatial-3d"] #portfolio { background-color: transparent !important; border-color: #e4e4e7 !important; }
+    body[data-layout="spatial-3d"] #designer-profile { background-color: transparent !important; border-color: #e4e4e7 !important; }
+    body[data-layout="spatial-3d"] #designer-profile > div > div {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-radius: 14px !important;
+      border: 1px solid rgba(255, 255, 255, 0.95) !important;
+      box-shadow: 0 22px 45px -12px rgba(24, 24, 27, 0.14), 0 4px 12px rgba(24, 24, 27, 0.05) !important;
+    }
+    body[data-layout="spatial-3d"] .portfolio-card {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      border-radius: 14px !important;
+      border: 1px solid rgba(228, 228, 231, 0.95) !important;
+      box-shadow: 0 24px 50px -12px rgba(24, 24, 27, 0.16), 0 8px 20px -8px rgba(24, 24, 27, 0.08), inset 0 1px 0 rgba(255,255,255,0.9) !important;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.25s ease-out !important;
+      will-change: transform;
+    }
+    body[data-layout="spatial-3d"] .portfolio-card:hover {
+      box-shadow: 0 34px 65px -12px rgba(24, 24, 27, 0.24), 0 12px 26px -8px rgba(24, 24, 27, 0.12) !important;
+    }
 
     /* ⭐️ 5종 포트폴리오 폰트 프리셋 스타일 (웹 & PDF 공용) ⭐️ */
     body[data-font="noto-serif"], body[data-font="noto-serif"] .font-sans { font-family: 'Noto Serif KR', serif !important; }
@@ -122,7 +188,7 @@
       body > *:not(#print-area) {
         display: none !important;
       }
-      #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #export-success-modal, #portfolio-mode-toggle-btn, body.is-admin-authorized #portfolio-mode-toggle-btn, .mode-floating-btn { 
+      #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #panorama-modal, #export-success-modal, #portfolio-mode-toggle-btn, body.is-admin-authorized #portfolio-mode-toggle-btn, .mode-floating-btn { 
         display: none !important; 
       }
       #print-area {
@@ -285,6 +351,21 @@
             </h2>
           </div>
           <div class="flex items-center gap-2.5 flex-wrap">
+            <div class="editor-only flex items-center gap-1.5 bg-white border-2 border-stone-900 px-2.5 py-1.5 shadow-sm">
+              <span class="text-xs font-mono font-bold text-stone-900">🎨 레이아웃:</span>
+              <select
+                id="editor-layout-preset-select"
+                onchange="onChangeLayoutPreset(this.value)"
+                class="bg-transparent text-xs font-mono font-bold text-stone-950 focus:outline-none cursor-pointer"
+                title="인쇄에 안전한 밝은 톤 레이아웃을 선택합니다"
+              >
+                <option value="warm-editorial">1. 웜 에디토리얼 (베이지 기본)</option>
+                <option value="warm-minimal">2. 웜 에디토리얼 미니멀 (테두리 제거)</option>
+                <option value="swiss-monograph">3. 스위스 모노그래프 (순백색 도록)</option>
+                <option value="marble-studio">4. 화이트 마블 (대리석 질감)</option>
+                <option value="spatial-3d">5. 3D 전시 패널 (화이트 블랙마블)</option>
+              </select>
+            </div>
             <div class="editor-only flex items-center gap-1.5 bg-white border-2 border-stone-900 px-2.5 py-1.5 shadow-sm">
               <span class="text-xs font-mono font-bold text-stone-900">📄 용지:</span>
               <select
@@ -1918,10 +1999,10 @@
         "key": "floor",
         "title": "01. 평면도 (Floor Plan)",
         "scale": "S = 1:50",
-        "desc": "개방형 LDK(거실·식당·주방), 마스터 베드룸 및 호텔식 건식 욕실 동선 배치 계획",
-        "image": "assets/cad/p2_floor.svg?v=6",
-        "enabled": false,
-        "isCustom": false,
+        "desc": "베이커리 카페 평면도 (외부 키오스크, 진열대, 카운터, 다인석 동선 계획)",
+        "image": "assets/cad/베이커리 카페/01_베이커리 카페 포폴_평면도_김명식.png",
+        "enabled": true,
+        "isCustom": true,
         "isDefault": true
       },
       {
@@ -1929,32 +2010,10 @@
         "key": "ceiling",
         "title": "02. 천장도 (Reflected Ceiling Plan)",
         "scale": "S = 1:50",
-        "desc": "우물천장 간접 등박스(Cove Lighting), 슬림 라인 디퓨저, 마그네틱 매립 트랙 조명도",
-        "image": "assets/cad/p2_ceiling.svg?v=6",
-        "enabled": false,
-        "isCustom": false,
-        "isDefault": true
-      },
-      {
-        "id": "elevation",
-        "key": "elevation",
-        "title": "03. 입면도 (Elevation Plan - Living & Kitchen)",
-        "scale": "S = 1:30",
-        "desc": "아트월 천연석 트래버틴 메지 라인 및 주방 키큰장 일체형 히든도어 수직 입면",
-        "image": "assets/cad/p2_elevation.svg?v=6",
-        "enabled": false,
-        "isCustom": false,
-        "isDefault": true
-      },
-      {
-        "id": "detail",
-        "key": "detail",
-        "title": "04. 부분상세도 (Section Detail)",
-        "scale": "S = 1:10",
-        "desc": "바닥 마이너스 걸레받이 매립 몰딩 및 아일랜드 대리석 상판 45도 도메 접합 상세",
-        "image": "assets/cad/p2_detail.svg?v=6",
-        "enabled": false,
-        "isCustom": false,
+        "desc": "베이커리 카페 천장도 (라인 조명 및 원형 링 조명 배치 계획)",
+        "image": "assets/cad/베이커리 카페/01_베이커리 카페 포폴_천장도_김명식.png",
+        "enabled": true,
+        "isCustom": true,
         "isDefault": true
       }
     ],
@@ -1966,6 +2025,7 @@
     "categoryTag": "상업 · 패션 & 리테일",
     "categoryName": "상업 · 패션 & 리테일",
     "title": "여성 의류 매장",
+    "panorama": "assets/renders/02_의류매장/Panorama.jpg",
     "designer": "김명식",
     "year": "",
     "area": "",
@@ -2037,10 +2097,21 @@
         "key": "floor",
         "title": "01. 평면도 (Floor Plan)",
         "scale": "S = 1:50",
-        "desc": "의류매장 평면도 (도면 이미지 연결 예정)",
-        "image": "assets/cad/p3_floor.svg",
-        "enabled": false,
-        "isCustom": false,
+        "desc": "여성 의류 매장 평면도 (쇼윈도, 가방 진열대, VIP룸 및 탈의실 동선 계획)",
+        "image": "assets/cad/의류 매장/02_의류 매장_김명식_포폴_평면도.png",
+        "enabled": true,
+        "isCustom": true,
+        "isDefault": true
+      },
+      {
+        "id": "ceiling",
+        "key": "ceiling",
+        "title": "02. 천장도 (Reflected Ceiling Plan)",
+        "scale": "S = 1:50",
+        "desc": "여성 의류 매장 천장도 (원형 간접등, 링 스포트라이트 및 사각 라인 조명 계획)",
+        "image": "assets/cad/의류 매장/02_의류 매장_김명식_포폴_천장도.png",
+        "enabled": true,
+        "isCustom": true,
         "isDefault": true
       }
     ],
@@ -2129,44 +2200,44 @@
         "id": "floor",
         "key": "floor",
         "title": "01. 평면도 (Floor Plan)",
-        "scale": "S = 1:50",
-        "desc": "향수 팝업스토어 평면도 (도면 이미지 연결 예정)",
-        "image": "assets/user_drawings/salon_floor_plan.png",
-        "enabled": false,
-        "isCustom": false,
+        "scale": "S = 1:60",
+        "desc": "향수 팝업스토어 평면도 (전체 조닝 및 체험 순환 동선 계획)",
+        "image": "assets/cad/향수 팝업 스토어/03_뷰티 팝업스토어_포폴_김명식-평면도.png",
+        "enabled": true,
+        "isCustom": true,
         "isDefault": true
       },
       {
         "id": "ceiling",
         "key": "ceiling",
         "title": "02. 천장도 (Reflected Ceiling Plan)",
-        "scale": "S = 1:50",
-        "desc": "향수 팝업스토어 천장도 (도면 이미지 연결 예정)",
-        "image": "assets/user_drawings/salon_ceiling_plan.png",
-        "enabled": false,
-        "isCustom": false,
+        "scale": "S = 1:60",
+        "desc": "향수 팝업스토어 천장도 (구역별 조명 및 설비 배치 계획)",
+        "image": "assets/cad/향수 팝업 스토어/03_뷰티 팝업스토어_포폴_김명식_천장도.png",
+        "enabled": true,
+        "isCustom": true,
         "isDefault": true
       },
       {
-        "id": "elevation",
+        "id": "elev1",
         "key": "elevation",
-        "title": "03. 입면도 (Elevation Plan)",
-        "scale": "S = 1:30",
-        "desc": "향수 팝업스토어 입면도 (도면 이미지 연결 예정)",
-        "image": "assets/user_drawings/salon_elevation_plan.png",
-        "enabled": false,
-        "isCustom": false,
+        "title": "03. 입면도 (E-01-B / E-02-A)",
+        "scale": "S = 1:60",
+        "desc": "향수 팝업스토어 입면도 E-01-B / E-02-A",
+        "image": "assets/cad/향수 팝업 스토어/03_뷰티 팝업스토어_포폴_김명식-E1-2_입면도.png",
+        "enabled": true,
+        "isCustom": true,
         "isDefault": true
       },
       {
-        "id": "detail",
-        "key": "detail",
-        "title": "04. 부분상세도 (Section Detail)",
-        "scale": "S = 1:10",
-        "desc": "향수 팝업스토어 부분상세도 (도면 이미지 연결 예정)",
-        "image": "assets/cad/p1_detail.svg?v=6",
-        "enabled": false,
-        "isCustom": false,
+        "id": "elev2",
+        "key": "elevation",
+        "title": "04. 입면도 (E-03 / E-04-D)",
+        "scale": "S = 1:60",
+        "desc": "향수 팝업스토어 입면도 E-03 / E-04-D",
+        "image": "assets/cad/향수 팝업 스토어/03_뷰티 팝업스토어_포폴_김명식-e3-4D입면도.png",
+        "enabled": true,
+        "isCustom": true,
         "isDefault": true
       }
     ],
@@ -2421,11 +2492,40 @@
                   <span>⚙️ 도면 추가/제외 &amp; 렌더 관리</span>
                 </button>
               </div>
+              ${p.panorama ? `
+                <button
+                  type="button"
+                  onclick="openPanoramaModal('${p.id}')"
+                  class="w-full py-3 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                  title="마우스로 사방을 둘러보는 360° VR 파노라마 뷰어를 엽니다"
+                >
+                  <span>🌐 360° VR 공간 둘러보기</span>
+                </button>
+              ` : ''}
             </div>
           </div>
         </div>
         `;
       }).join('');
+      attachSpatial3DTilt();
+    }
+
+    function attachSpatial3DTilt() {
+      const cards = document.querySelectorAll('#projects-list .portfolio-card');
+      cards.forEach(card => {
+        card.onmousemove = (e) => {
+          if (document.body.getAttribute('data-layout') !== 'spatial-3d' || window.innerWidth < 768) return;
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotateY = (x * 7).toFixed(2);
+          const rotateX = (-y * 5).toFixed(2);
+          card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+        };
+        card.onmouseleave = () => {
+          card.style.transform = '';
+        };
+      });
     }
 
     // ========================================================
@@ -2444,7 +2544,7 @@
             @page { size: ${paperSize} landscape; margin: 8mm; }
             html, body { margin: 0 !important; padding: 0 !important; background: white !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
             body > *:not(#print-area) { display: none !important; }
-            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #export-success-modal, #portfolio-mode-toggle-btn, body.is-admin-authorized #portfolio-mode-toggle-btn, .mode-floating-btn { display: none !important; }
+            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #panorama-modal, #export-success-modal, #portfolio-mode-toggle-btn, body.is-admin-authorized #portfolio-mode-toggle-btn, .mode-floating-btn { display: none !important; }
             #print-area { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
             #print-area img { image-rendering: high-quality; image-rendering: -webkit-optimize-contrast; }
             .print-card-page {
@@ -2457,9 +2557,20 @@
               justify-content: space-between !important;
               overflow: hidden !important;
             }
-            #print-area.print-theme-warm-editorial .print-card-page { background: #f6f1ea !important; color: #292524 !important; padding: 5mm !important; }
-            #print-area.print-theme-warm-editorial .bg-white { background-color: #fbf8f3 !important; }
-            #print-area.print-theme-warm-editorial .border-stone-900, #print-area.print-theme-warm-editorial .border-stone-300 { border-color: #8c7a6b !important; }
+            #print-area.print-theme-warm-editorial .print-card-page,
+            #print-area.print-theme-warm-minimal .print-card-page { background: #f6f1ea !important; color: #292524 !important; padding: 5mm !important; }
+            #print-area.print-theme-warm-editorial .bg-white,
+            #print-area.print-theme-warm-minimal .bg-white { background-color: #fbf8f3 !important; }
+            #print-area.print-theme-warm-editorial .border-stone-900, #print-area.print-theme-warm-editorial .border-stone-300,
+            #print-area.print-theme-warm-minimal .border-stone-900, #print-area.print-theme-warm-minimal .border-stone-300 { border-color: #8c7a6b !important; }
+            #print-area.print-theme-swiss-monograph .print-card-page { background: #ffffff !important; color: #18181b !important; padding: 10mm !important; }
+            #print-area.print-theme-marble-studio .print-card-page {
+              background-color: #fafaf9 !important;
+              background-image: linear-gradient(125deg, rgba(214,211,209,0.22) 0%, rgba(255,255,255,0) 45%, rgba(168,162,158,0.14) 65%, rgba(255,255,255,0) 100%) !important;
+              color: #1c1917 !important;
+              padding: 6mm !important;
+            }
+            #print-area.print-theme-spatial-3d .print-card-page { background: #ffffff !important; color: #18181b !important; padding: 6mm !important; }
           }
         `;
 
@@ -2784,7 +2895,7 @@
             @page { size: A4 portrait; margin: 8mm 10mm; }
             html, body { margin: 0 !important; padding: 0 !important; background: white !important; }
             body > *:not(#print-area) { display: none !important; }
-            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #export-success-modal, #portfolio-mode-toggle-btn, body.is-admin-authorized #portfolio-mode-toggle-btn, .mode-floating-btn { display: none !important; }
+            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #panorama-modal, #export-success-modal, #portfolio-mode-toggle-btn, body.is-admin-authorized #portfolio-mode-toggle-btn, .mode-floating-btn { display: none !important; }
             #print-area { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
             .resume-card-page {
               width: 100% !important;
@@ -3653,8 +3764,12 @@
       const secBadgeEl = document.getElementById('web-portfolio-badge');
       if (secBadgeEl) secBadgeEl.innerText = LANDING_DATA.projectSectionBadge || 'Core Works';
 
-      LANDING_DATA.layoutPreset = 'warm-editorial';
-      document.body.setAttribute('data-layout', 'warm-editorial');
+      const allowedLayouts = ['warm-editorial', 'warm-minimal', 'swiss-monograph', 'marble-studio', 'spatial-3d'];
+      const layoutPreset = allowedLayouts.includes(LANDING_DATA.layoutPreset) ? LANDING_DATA.layoutPreset : 'warm-editorial';
+      LANDING_DATA.layoutPreset = layoutPreset;
+      document.body.setAttribute('data-layout', layoutPreset);
+      const layoutSelect = document.getElementById('editor-layout-preset-select');
+      if (layoutSelect) layoutSelect.value = layoutPreset;
 
       const paperSize = (LANDING_DATA.paperSize === 'A3') ? 'A3' : 'A4';
       const paperSelect = document.getElementById('editor-paper-size-select');
@@ -3667,7 +3782,7 @@
     }
 
     function onChangeLayoutPreset(val) {
-      LANDING_DATA.layoutPreset = val || 'classic';
+      LANDING_DATA.layoutPreset = val || 'warm-editorial';
       saveLandingData();
       updateLandingWebDOM();
       renderProjects();
@@ -8203,9 +8318,82 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       if (modal) modal.classList.add('hidden');
     }
 
+    let currentPanoramaViewer = null;
+    function openPanoramaModal(projectId) {
+      const p = PROJECTS.find(item => item.id === projectId);
+      if (!p || !p.panorama) return;
+      const modal = document.getElementById('panorama-modal');
+      const titleEl = document.getElementById('panorama-modal-title');
+      const container = document.getElementById('panorama-viewer-box');
+      if (!modal || !container) return;
+      if (titleEl) titleEl.innerText = `${p.number} · ${p.title} — 360° VR 공간 투어`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      if (currentPanoramaViewer) {
+        try { currentPanoramaViewer.destroy(); } catch (e) {}
+        currentPanoramaViewer = null;
+      }
+      container.innerHTML = '';
+
+      if (typeof pannellum !== 'undefined') {
+        currentPanoramaViewer = pannellum.viewer('panorama-viewer-box', {
+          type: 'equirectangular',
+          panorama: p.panorama,
+          autoLoad: true,
+          autoRotate: -1.5,
+          showZoomCtrl: true,
+          showFullscreenCtrl: true,
+          compass: false,
+          hfov: 100
+        });
+      } else {
+        container.innerHTML = `<div class="w-full h-full flex items-center justify-center text-white text-sm font-mono p-6 text-center">360° 뷰어를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.</div>`;
+      }
+    }
+
+    function closePanoramaModal() {
+      const modal = document.getElementById('panorama-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (currentPanoramaViewer) {
+        try { currentPanoramaViewer.destroy(); } catch (e) {}
+        currentPanoramaViewer = null;
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const pModal = document.getElementById('panorama-modal');
+        if (pModal && !pModal.classList.contains('hidden')) closePanoramaModal();
+      }
+    });
+
     // 모드 초기화 실행
     initPortfolioMode();
   </script>
+
+  <!-- ⭐️ [360° VR 파노라마 공간 투어 모달] ⭐️ -->
+  <div id="panorama-modal" onclick="closePanoramaModal()" class="fixed inset-0 z-[99995] bg-black/90 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6">
+    <div class="bg-stone-950 border border-stone-700 w-full max-w-6xl h-[82vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-5 py-3.5 bg-stone-900 border-b border-stone-800 flex items-center justify-between text-white shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="px-2 py-0.5 bg-emerald-600 text-white text-[11px] font-mono font-bold shrink-0">360° VR</span>
+          <h3 id="panorama-modal-title" class="text-sm sm:text-base font-bold truncate">360° 공간 투어</h3>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="text-[11px] text-stone-400 font-mono hidden sm:inline">마우스 드래그: 회전 · 휠: 확대/축소</span>
+          <button type="button" onclick="closePanoramaModal()" class="px-3 py-1.5 border border-stone-700 hover:border-white text-xs font-mono font-bold text-stone-300 hover:text-white cursor-pointer">
+            ✕ 닫기 (ESC)
+          </button>
+        </div>
+      </div>
+      <div id="panorama-viewer-box" class="w-full flex-1 bg-black"></div>
+    </div>
+  </div>
 
   <!-- ⭐️ [플로팅 관리자 바: 인증된 본인에게만 표시됨 (일반 방문자에게는 100% 숨김)] ⭐️ -->
   <div id="portfolio-mode-toggle-btn" class="mode-floating-btn flex items-center gap-1 shadow-2xl">
