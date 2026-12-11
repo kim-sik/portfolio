@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>신입 실내건축 디자이너 입사지원 포트폴리오</title>
+  <title>KIM MYUNG SIK — Quiet Luxury Spatial Monograph</title>
   
-  <!-- Fonts: Montserrat (Sans Headings), Pretendard (Base), JetBrains Mono (Specs) -->
+  <!-- Fonts: Cormorant Garamond (Editorial Display), Plus Jakarta Sans & Pretendard (Body), JetBrains Mono (Specs) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&family=Playfair+Display:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <!-- Pannellum 360 VR Panorama Viewer -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
@@ -21,9 +21,9 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Pretendard', 'Montserrat', 'sans-serif'],
-            display: ['Montserrat', 'Pretendard', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['Pretendard', 'Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Cormorant Garamond', 'Pretendard', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Pretendard', 'monospace'],
           }
         }
       }
@@ -31,24 +31,178 @@
   </script>
 
   <style>
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #F5F5F4; }
-    ::-webkit-scrollbar-thumb { background: #A8A29E; }
+    /* =====================================================================
+       Quiet Luxury Editorial Gallery — Dual Color Tokens & Motion System
+       ===================================================================== */
+    :root,
+    html[data-theme="alabaster"] {
+      --bg: #F3F1EC;
+      --bg-sub: #EAE6DF;
+      --text: #181817;
+      --text-muted: #6E6B64;
+      --accent: #9C8765;
+      --hairline: rgba(24, 24, 23, 0.12);
+      --glass: rgba(243, 241, 236, 0.82);
+      --overlay-bg: rgba(243, 241, 236, 0.97);
+    }
 
-    /* ⭐️ 한글 텍스트 단어 단위 자연스러운 줄바꿈 보장 (글자 쪼개짐 방지) ⭐️ */
+    html[data-theme="obsidian"] {
+      --bg: #0E0E0F;
+      --bg-sub: #161618;
+      --text: #F2EFE9;
+      --text-muted: #8E8B84;
+      --accent: #C5B08E;
+      --hairline: rgba(242, 239, 233, 0.12);
+      --glass: rgba(14, 14, 15, 0.82);
+      --overlay-bg: rgba(14, 14, 15, 0.97);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.65s cubic-bezier(0.16, 1, 0.3, 1), color 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.012em;
+      transition: background-color 0.65s cubic-bezier(0.16, 1, 0.3, 1), color 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-x: hidden;
+    }
+
+    /* 영문 세리프 + 한글 모던 아키텍처 산세리프(Pretendard) 조화 */
+    .font-display {
+      font-family: 'Cormorant Garamond', 'Pretendard', sans-serif;
+    }
+    .ql-kr-serif {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+    .ql-bg { background-color: var(--bg); }
+    .ql-bg-sub { background-color: var(--bg-sub); }
+    .ql-text { color: var(--text); }
+    .ql-muted { color: var(--text-muted); }
+    .ql-accent { color: var(--accent); }
+    .ql-border { border-color: var(--hairline); }
+    .ql-hairline { border-bottom: 1px solid var(--hairline); }
+    .ql-hairline-t { border-top: 1px solid var(--hairline); }
+
+    /* Minimalist Header with Scroll Blur */
+    #ql-header {
+      transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), backdrop-filter 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease, color 0.45s ease;
+    }
+    #ql-header.is-scrolled {
+      background-color: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    #ql-header:not(.is-scrolled) {
+      color: #F2EFE9;
+      background: linear-gradient(180deg, rgba(14, 14, 15, 0.55) 0%, rgba(14, 14, 15, 0) 100%);
+      border-bottom: 1px solid transparent;
+    }
+
+    /* 한글 텍스트 단어 단위 자연스러운 줄바꿈 보장 */
     h1, h2, h3, h4, .break-keep, [id^="card-title-"], [id^="card-concept-"], #modal-title, #modal-concept {
       word-break: keep-all;
       overflow-wrap: break-word;
     }
 
-    /* ⭐️ 모달 3D 렌더 & 2D 도면 부드러운 화면 전환 (Smooth Cross-fade & Motion) ⭐️ */
+    /* Selected Works — Inertia Magnetic Preview & Row Dimming */
+    .ql-index-list .ql-index-row {
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .ql-index-list .ql-index-row:first-child {
+      border-top: 1px solid var(--hairline);
+    }
+    .ql-index-list:hover .ql-index-row:not(:hover) {
+      opacity: 0.35;
+    }
+    .ql-index-row:hover .ql-row-title {
+      transform: translateX(10px);
+      color: var(--accent);
+    }
+    .ql-row-title {
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+    }
+
+    /* Floating Magnetic Thumbnail Curtain */
+    #magnetic-preview-box {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 320px;
+      height: 220px;
+      pointer-events: none;
+      z-index: 45;
+      overflow: hidden;
+      opacity: 0;
+      clip-path: inset(100% 0 0 0);
+      transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1), clip-path 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, clip-path, opacity;
+      background: var(--bg-sub);
+    }
+    #magnetic-preview-box.is-visible {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+    }
+    #magnetic-preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #magnetic-preview-box.is-visible #magnetic-preview-img {
+      transform: scale(1);
+    }
+
+    /* Scroll Reveal */
+    .ql-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ql-reveal.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 모달 3D 렌더 & 2D 도면 크로스페이드 + 조명 시뮬레이션 */
     #modal-image {
-      transition: opacity 0.28s cubic-bezier(0.25, 1, 0.5, 1), transform 0.28s cubic-bezier(0.25, 1, 0.5, 1);
-      will-change: opacity, transform;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform, filter;
+    }
+    #modal-image.lighting-daylight {
+      filter: brightness(1.04) contrast(1.02) saturate(0.98);
+    }
+    #modal-image.lighting-evening {
+      filter: brightness(0.84) contrast(1.09) sepia(0.22) saturate(1.12);
     }
     #modal-drawing-name, #modal-drawing-desc {
-      transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+      transition: opacity 0.25s ease-out, transform 0.25s ease-out;
       will-change: opacity, transform;
+    }
+    .ql-stage-pill {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      border-bottom: 1.5px solid transparent;
+      color: var(--text-muted);
+    }
+    .ql-stage-pill.is-active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
     }
 
     /* ⭐️ [방문자 감상 모드 vs 학생 편집 모드 제어 스타일] ⭐️ */
@@ -60,7 +214,7 @@
       width: 100% !important;
     }
 
-    /* 🛡️ 일반 방문자 화면에서는 모드 전환 버튼 자체를 100% 완벽 은폐 (존재 자체를 모름) 🛡️ */
+    /* 🛡️ 일반 방문자 화면에서는 모드 전환 버튼 자체를 100% 완벽 은폐 */
     #portfolio-mode-toggle-btn {
       display: none !important;
     }
@@ -86,106 +240,8 @@
         font-size: 10.5px !important;
         opacity: 0.88;
       }
-      .mode-floating-btn:active {
-        opacity: 1;
-      }
+      #magnetic-preview-box { display: none !important; }
     }
-    /* ⭐️ 4종 밝은 톤(인쇄 안전) 포트폴리오 레이아웃 테마 스타일 ⭐️ */
-    body[data-layout="warm-editorial"] { background-color: #f6f1ea !important; color: #292524 !important; }
-    body[data-layout="warm-editorial"] header { background-color: rgba(246, 241, 234, 0.94) !important; border-color: #dfd3c3 !important; }
-    body[data-layout="warm-editorial"] #portfolio { background-color: #efe7dc !important; border-color: #dfd3c3 !important; }
-    body[data-layout="warm-editorial"] #designer-profile { background-color: #f6f1ea !important; border-color: #dfd3c3 !important; }
-    body[data-layout="warm-editorial"] #designer-profile > div > div { background-color: #fbf8f3 !important; border-color: #dfd3c3 !important; }
-    body[data-layout="warm-editorial"] .portfolio-card { background-color: #fbf8f3 !important; border-color: #dfd3c3 !important; }
-
-    /* 2. 웜 에디토리얼 미니멀 (베이지 + 테두리 제거) */
-    body[data-layout="warm-minimal"] { background-color: #f6f1ea !important; color: #292524 !important; }
-    body[data-layout="warm-minimal"] header { background-color: rgba(246, 241, 234, 0.94) !important; border-color: #dfd3c3 !important; }
-    body[data-layout="warm-minimal"] #portfolio { background-color: #f6f1ea !important; border-color: #dfd3c3 !important; }
-    body[data-layout="warm-minimal"] #designer-profile { background-color: #efe7dc !important; border-color: #dfd3c3 !important; }
-    body[data-layout="warm-minimal"] #designer-profile > div > div { background-color: #fbf8f3 !important; border: none !important; border-top: 1px solid #8c7a6b !important; }
-    body[data-layout="warm-minimal"] .portfolio-card { background-color: transparent !important; border: none !important; border-top: 1px solid #8c7a6b !important; border-radius: 0 !important; box-shadow: none !important; padding-top: 1.5rem; }
-
-    /* 3. 스위스 모노그래프 (순백색 + 넓은 여백 + 1px 선) */
-    body[data-layout="swiss-monograph"] { background-color: #ffffff !important; color: #18181b !important; }
-    body[data-layout="swiss-monograph"] header { background-color: rgba(255, 255, 255, 0.96) !important; border-bottom: 1px solid #e4e4e7 !important; }
-    body[data-layout="swiss-monograph"] #web-hero-section { padding-top: 6rem !important; padding-bottom: 5rem !important; }
-    body[data-layout="swiss-monograph"] #portfolio { background-color: #ffffff !important; border-top: 1px solid #d4d4d8 !important; padding-top: 6rem !important; padding-bottom: 6rem !important; }
-    body[data-layout="swiss-monograph"] #designer-profile { background-color: #fafafa !important; border-top: 1px solid #d4d4d8 !important; }
-    body[data-layout="swiss-monograph"] #designer-profile > div > div { background-color: #ffffff !important; border: none !important; border-top: 1px solid #18181b !important; border-bottom: 1px solid #e4e4e7 !important; }
-    body[data-layout="swiss-monograph"] .portfolio-card { background-color: transparent !important; border: none !important; border-top: 1px solid #18181b !important; border-radius: 0 !important; box-shadow: none !important; padding-top: 1.5rem; }
-
-    /* 4. 화이트 마블 스튜디오 (화이트 & 블랙 결 대리석 질감) */
-    body[data-layout="marble-studio"] {
-      background-color: #ffffff !important;
-      background-image: url('assets/marble_bg.jpg') !important;
-      background-size: cover !important;
-      background-position: center !important;
-      background-attachment: fixed !important;
-      color: #1c1917 !important;
-    }
-    body[data-layout="marble-studio"] header { background-color: rgba(255, 255, 255, 0.88) !important; border-color: #d6d3d1 !important; }
-    body[data-layout="marble-studio"] #portfolio { background-color: transparent !important; border-color: #d6d3d1 !important; }
-    body[data-layout="marble-studio"] #designer-profile { background-color: transparent !important; border-color: #d6d3d1 !important; }
-    body[data-layout="marble-studio"] #designer-profile > div > div { background-color: rgba(255, 255, 255, 0.94) !important; border-color: #d6d3d1 !important; }
-    body[data-layout="marble-studio"] .portfolio-card { background-color: rgba(255, 255, 255, 0.94) !important; border-color: #d6d3d1 !important; box-shadow: 0 4px 20px rgba(28, 25, 23, 0.04) !important; }
-
-    /* 5. 3D 전시 패널 (화이트 블랙마블 + 입체 스튜디오) */
-    body[data-layout="spatial-3d"] {
-      background-color: #ffffff !important;
-      background-image: url('assets/marble_bg.jpg') !important;
-      background-size: cover !important;
-      background-position: center !important;
-      background-attachment: fixed !important;
-      color: #18181b !important;
-    }
-    body[data-layout="spatial-3d"] header { background-color: rgba(255, 255, 255, 0.88) !important; border-color: #e4e4e7 !important; }
-    body[data-layout="spatial-3d"] #portfolio { background-color: transparent !important; border-color: #e4e4e7 !important; }
-    body[data-layout="spatial-3d"] #designer-profile { background-color: transparent !important; border-color: #e4e4e7 !important; }
-    body[data-layout="spatial-3d"] #designer-profile > div > div {
-      background-color: rgba(255, 255, 255, 0.92) !important;
-      border-radius: 14px !important;
-      border: 1px solid rgba(255, 255, 255, 0.95) !important;
-      box-shadow: 0 22px 45px -12px rgba(24, 24, 27, 0.14), 0 4px 12px rgba(24, 24, 27, 0.05) !important;
-    }
-    body[data-layout="spatial-3d"] .portfolio-card {
-      background-color: rgba(255, 255, 255, 0.96) !important;
-      border-radius: 14px !important;
-      border: 1px solid rgba(228, 228, 231, 0.95) !important;
-      box-shadow: 0 24px 50px -12px rgba(24, 24, 27, 0.16), 0 8px 20px -8px rgba(24, 24, 27, 0.08), inset 0 1px 0 rgba(255,255,255,0.9) !important;
-      transform-style: preserve-3d;
-      transition: transform 0.18s ease-out, box-shadow 0.25s ease-out !important;
-      will-change: transform;
-    }
-    body[data-layout="spatial-3d"] .portfolio-card:hover {
-      box-shadow: 0 34px 65px -12px rgba(24, 24, 27, 0.24), 0 12px 26px -8px rgba(24, 24, 27, 0.12) !important;
-    }
-
-    /* 6. 모던 인테리어 스튜디오 (석회·트라버틴 톤 + 건축 보드) */
-    .trend-hero-showcase { display: none; }
-    body[data-layout="modern-trend"] { background-color: #F4F0E8 !important; color: #26221F !important; }
-    body[data-layout="modern-trend"] header { background-color: rgba(244, 240, 232, 0.90) !important; border-color: #DCD4C8 !important; }
-    body[data-layout="modern-trend"] #web-hero-section { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; padding-top: 4.5rem !important; padding-bottom: 4.5rem !important; }
-    @media (min-width: 1024px) {
-      body[data-layout="modern-trend"] #web-hero-section { grid-template-columns: 7fr 5fr; gap: 3.5rem; }
-    }
-    body[data-layout="modern-trend"] .trend-hero-showcase { display: grid !important; padding: 12px; background: #FDFCFA; border: 1px solid #D6CEC0; box-shadow: 0 20px 45px -18px rgba(38, 34, 31, 0.14); position: relative; }
-    body[data-layout="modern-trend"] .trend-hero-showcase > div { border-radius: 2px !important; border-color: #E6DFD3 !important; }
-    body[data-layout="modern-trend"] #web-hero-section a,
-    body[data-layout="modern-trend"] #web-hero-section button { border-radius: 2px !important; }
-    body[data-layout="modern-trend"] #portfolio { background-color: #EFEAE0 !important; border-color: #D6CEC0 !important; }
-    body[data-layout="modern-trend"] #designer-profile { background-color: #F4F0E8 !important; border-color: #D6CEC0 !important; }
-    body[data-layout="modern-trend"] #designer-profile > div > div { background-color: #FDFCFA !important; border-color: #D6CEC0 !important; border-radius: 3px !important; box-shadow: 0 12px 35px -15px rgba(38,34,31,0.09) !important; }
-    body[data-layout="modern-trend"] .portfolio-card { background-color: #FDFCFA !important; border-color: #D6CEC0 !important; border-radius: 3px !important; box-shadow: 0 14px 36px -16px rgba(38,34,31,0.10) !important; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease !important; }
-    body[data-layout="modern-trend"] .portfolio-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -15px rgba(38,34,31,0.16) !important; border-color: #8C4A27 !important; }
-    body[data-layout="modern-trend"] .portfolio-card button { border-radius: 2px !important; }
-    body[data-layout="modern-trend"] #web-hero-section h1 { font-size: clamp(2.4rem, 5.2vw, 4.65rem) !important; letter-spacing: -0.03em !important; line-height: 1.08 !important; }
-    body[data-layout="modern-trend"] #web-hero-title2 { color: #8C4A27 !important; }
-    body[data-layout="modern-trend"] #web-hero-section a[href="#portfolio"] { background-color: #26221F !important; border-color: #26221F !important; }
-    body[data-layout="modern-trend"] #web-hero-section a[href="#portfolio"]:hover { background-color: #8C4A27 !important; border-color: #8C4A27 !important; }
-    body[data-layout="modern-trend"] .scroll-reveal-pending { opacity: 0; transform: translateY(22px); }
-    body[data-layout="modern-trend"] .scroll-reveal-visible { opacity: 1; transform: translateY(0); }
-    @media print { .scroll-reveal-pending { opacity: 1 !important; transform: none !important; } }
 
     /* ⭐️ 5종 포트폴리오 폰트 프리셋 스타일 (웹 & PDF 공용) ⭐️ */
     body[data-font="noto-serif"], body[data-font="noto-serif"] .font-sans { font-family: 'Noto Serif KR', serif !important; }
@@ -200,6 +256,13 @@
     body[data-font="ibm-plex"], body[data-font="ibm-plex"] .font-sans { font-family: 'IBM Plex Sans KR', sans-serif !important; }
     body[data-font="ibm-plex"] .font-display, body[data-font="ibm-plex"] h1, body[data-font="ibm-plex"] h2, body[data-font="ibm-plex"] h3 { font-family: 'IBM Plex Sans KR', 'JetBrains Mono', sans-serif !important; }
 
+    @media print {
+      html, body, html[data-theme="obsidian"], html[data-theme="obsidian"] body {
+        background: #ffffff !important;
+        color: #181817 !important;
+      }
+      .ql-reveal { opacity: 1 !important; transform: none !important; }
+    }
   </style>
 
   <!-- ⭐️ [인쇄 시 백지 0장 및 웹 요소 철통 방어 스타일] ⭐️ -->
@@ -227,336 +290,295 @@
     }
   </style>
 </head>
-<body class="bg-[#F9F9F8] text-stone-900 antialiased font-sans pb-24">
+<body class="antialiased font-sans selection:bg-[#9C8765]/20">
 
   <!-- ========================================== -->
   <!-- ⭐️ 웹 전용 레이아웃 (인쇄 시 완전히 소멸) ⭐️ -->
   <!-- ========================================== -->
   <div id="web-layout">
 
-    <!-- ⭐️ [최상단 포트폴리오 안내 띠 배너] ⭐️ -->
-    <div class="bg-stone-950 text-white text-xs py-2 px-6 border-b border-stone-800">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-[11px] sm:text-xs font-mono">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span class="font-bold text-white tracking-wider">SPATIAL DESIGN &amp; INTERIOR ARCHITECTURE</span>
-        </div>
-        <div class="flex items-center gap-3">
-          <span class="text-stone-400">신입 실내건축 디자이너 입사지원 공식 포트폴리오</span>
-        </div>
+    <!-- Floating Inertia Magnetic Preview Box (Desktop Hover) -->
+    <div id="magnetic-preview-box" aria-hidden="true">
+      <img id="magnetic-preview-img" src="" alt="" />
+      <div class="absolute bottom-0 inset-x-0 px-3 py-2 bg-gradient-to-t from-black/75 to-transparent flex items-center justify-between text-[10px] font-mono tracking-widest uppercase text-white/90">
+        <span id="magnetic-preview-caption">MONOGRAPH</span>
+        <span>VIEW →</span>
       </div>
     </div>
 
-    <!-- Header -->
-    <header class="bg-white/95 backdrop-blur-md border-b border-stone-200 py-3.5 sticky top-0 z-40">
-      <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between">
-        <div class="flex flex-col">
-          <div class="flex items-center gap-2.5 cursor-pointer select-none" onclick="onSecretLogoClick()" title="KD Portfolio">
-            <span class="w-3 h-3 bg-stone-900"></span>
-            <span class="text-xl sm:text-2xl font-bold tracking-tight text-stone-950 font-display">
-              PORTFOLIO
-            </span>
-            <span class="px-2 py-0.5 text-[10px] uppercase font-mono tracking-wider bg-stone-100 text-stone-800 border border-stone-300 font-bold">
-              Selected Works
-            </span>
-          </div>
-          <span class="text-[10px] tracking-[0.2em] text-stone-500 uppercase ml-5 font-mono">
-            Junior Interior Architect Portfolio
-          </span>
+    <!-- ① Minimalist Editorial Header -->
+    <header id="ql-header" class="fixed top-0 inset-x-0 z-40">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 h-16 sm:h-20 flex items-center justify-between">
+        <div class="flex items-center gap-3 cursor-pointer select-none" onclick="onSecretLogoClick()" title="KIM MYUNG SIK — Spatial Monograph">
+          <span class="font-display text-xl sm:text-2xl tracking-[0.06em] font-medium">KIM MYUNG SIK</span>
+          <span class="hidden sm:inline-block text-[10px] font-mono uppercase tracking-[0.22em] opacity-65 pt-0.5">/ MONOGRAPH 2026</span>
         </div>
 
-        <nav class="hidden md:flex items-center space-x-7 text-xs font-semibold uppercase tracking-wider text-stone-600">
-          <a href="#portfolio" id="web-nav-portfolio" class="hover:text-stone-950 transition-colors">핵심 프로젝트 보기</a>
-          <a href="#designer-profile" class="hover:text-stone-950 transition-colors">지원자 프로필 (Profile)</a>
-          <div class="flex items-center gap-2">
-            <button 
-              onclick="openResumeModal('landing')"
-              class="editor-only px-3 py-2 bg-stone-100 hover:bg-stone-900 hover:text-white border border-stone-300 text-stone-900 text-xs font-semibold uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
-              title="대문(홈) 상단 배지, 메인 슬로건 및 소개글을 직접 수정합니다"
-            >
-              <span>🏠 대문 문구 수정</span>
-            </button>
-            <button 
-              onclick="openResumeModal('resume')"
-              class="editor-only px-3 py-2 bg-stone-100 hover:bg-stone-900 hover:text-white border border-stone-300 text-stone-900 text-xs font-semibold uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
-              title="이력서와 자기소개서 세부 내용을 실시간으로 직접 수정합니다"
-            >
-              <span>✏️ 이력서·자소서 편집</span>
-            </button>
-            <button 
-              onclick="exportCurrentWebsiteHTML()"
-              class="editor-only px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-700 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
-              title="현재까지 수정한 모든 내용이 영구 반영된 최신 index.html 파일을 다운로드합니다"
-            >
-              <span>💾 수정본 영구 저장</span>
-            </button>
-            <button 
-              onclick="generatePDF('resume')"
-              class="px-3.5 py-2 bg-white border border-stone-300 text-stone-900 text-xs font-semibold uppercase tracking-wider hover:border-stone-950 transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
-            >
-              <span>이력서·자소서 다운로드</span>
-            </button>
-            <button 
-              onclick="generatePDF('portfolio')"
-              class="px-4 py-2 bg-stone-950 text-white text-xs font-semibold uppercase tracking-wider hover:bg-stone-800 transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
-            >
-              <span>포트폴리오 다운로드</span>
-            </button>
-          </div>
+        <nav class="flex items-center gap-5 sm:gap-9 text-[11px] font-mono uppercase tracking-[0.18em]">
+          <a href="#portfolio" id="web-nav-portfolio" class="hidden md:inline-block hover:opacity-60 transition-opacity">Works</a>
+          <a href="#exhibition" class="hidden md:inline-block hover:opacity-60 transition-opacity">Exhibition</a>
+          <a href="#designer-profile" class="hidden md:inline-block hover:opacity-60 transition-opacity">About</a>
+          <a href="#contact" class="hidden md:inline-block hover:opacity-60 transition-opacity">Contact</a>
+
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            onclick="toggleGalleryTheme()"
+            class="px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.18em] border border-current/25 hover:border-current transition-colors cursor-pointer"
+            title="갤러리 테마 전환 (Alabaster Stone / Obsidian Noir)"
+          >
+            <span id="theme-toggle-label">ALABASTER / OBSIDIAN</span>
+          </button>
         </nav>
+      </div>
+
+      <!-- 관리자 전용 편집 툴바 (일반 방문자에게는 완전 비노출) -->
+      <div class="editor-only bg-stone-950 text-stone-100 border-t border-stone-800 px-6 sm:px-10 py-2">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openResumeModal('landing')" class="px-2.5 py-1 bg-stone-800 hover:bg-stone-700 cursor-pointer">🏠 대문 수정</button>
+            <button onclick="openResumeModal('resume')" class="px-2.5 py-1 bg-stone-800 hover:bg-stone-700 cursor-pointer">✏️ 이력서·자소서</button>
+            <button onclick="addNewProject()" class="px-2.5 py-1 bg-stone-800 hover:bg-stone-700 text-amber-300 cursor-pointer">➕ 프로젝트 추가</button>
+            <button onclick="openProjectOrderModal()" class="px-2.5 py-1 bg-stone-800 hover:bg-stone-700 cursor-pointer">⇅ 순서 관리</button>
+            <select id="editor-layout-preset-select" onchange="onChangeLayoutPreset(this.value)" class="hidden"><option value="quiet-luxury">Quiet Luxury</option></select>
+            <select id="editor-paper-size-select" onchange="onChangePaperSize(this.value)" class="bg-stone-900 border border-stone-700 px-2 py-1 text-stone-100 cursor-pointer">
+              <option value="A4">PDF: A4 가로</option>
+              <option value="A3">PDF: A3 가로</option>
+            </select>
+            <select id="editor-font-preset-select" onchange="onChangeFontPreset(this.value)" class="bg-stone-900 border border-stone-700 px-2 py-1 text-stone-100 cursor-pointer">
+              <option value="pretendard">폰트: 기본</option>
+              <option value="noto-serif">폰트: 명조</option>
+              <option value="gowun">폰트: 고운바탕</option>
+              <option value="suit-space">폰트: Space</option>
+              <option value="ibm-plex">폰트: IBM Plex</option>
+            </select>
+          </div>
+          <button onclick="exportCurrentWebsiteHTML()" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">💾 수정본 영구 저장</button>
+        </div>
       </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="web-hero-section" class="max-w-7xl mx-auto px-6 sm:px-8 pt-16 pb-16">
-      <div class="max-w-3xl space-y-6">
-        <div id="web-hero-badge" class="inline-flex items-center gap-2 px-3 py-1 bg-stone-200/70 text-stone-800 text-xs tracking-widest uppercase font-mono font-medium">
-          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-          <span>Junior Interior Architect &amp; Spatial Designer Portfolio</span>
-        </div>
+    <!-- ①-B Full-Bleed 100vh Hero -->
+    <section id="web-hero-section" class="relative w-full h-[100vh] min-h-[640px] overflow-hidden bg-[#0E0E0F]">
+      <img
+        src="assets/renders/03_향수 팝업스토어/05_메인전시.jpg"
+        alt="Quiet Luxury Spatial Design Hero"
+        class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0E0E0F]/85 via-[#0E0E0F]/20 to-[#0E0E0F]/45"></div>
 
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-stone-950 leading-[1.12] font-display">
-          <span id="web-hero-title1">Logic in Design,</span> <br />
-          <span id="web-hero-title2" class="font-normal text-stone-700">Precision in Drafting.</span>
-        </h1>
+      <div class="relative z-10 h-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pb-10 sm:pb-16 pt-28 flex flex-col justify-end">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 text-[#F2EFE9]">
+          <div class="max-w-3xl space-y-4">
+            <div id="web-hero-badge" class="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.26em] text-[#C5B08E]">
+              <span>SPATIAL DESIGNER · ARCHIVE 2026</span>
+            </div>
+            <h1 class="font-display text-5xl sm:text-7xl lg:text-[5.5rem] leading-[0.98] tracking-[-0.02em] font-light">
+              <span id="web-hero-title1">Quiet</span>
+              <span id="web-hero-title2" class="italic font-normal block sm:inline text-[#C5B08E]">Architecture</span>
+            </h1>
+            <p id="web-hero-desc" class="text-sm sm:text-base font-light text-[#F2EFE9]/80 max-w-xl leading-relaxed break-keep">
+              여백과 빛의 밀도로 완성하는 상업 공간의 정적 미학 — 신입 실내건축 디자이너 김명식 포트폴리오
+            </p>
+          </div>
 
-        <p id="web-hero-desc" class="text-stone-600 text-base sm:text-lg font-light leading-relaxed whitespace-pre-line">
-          배움의 의지가 있는 성실한 신입 인테리어
-        </p>
-
-        <!-- 신입 서류 제출 핵심 액션 버튼 -->
-        <div class="pt-2 flex flex-wrap items-center gap-3">
-          <a
-            href="#portfolio"
-            class="px-5 py-3.5 bg-stone-950 text-white text-xs font-semibold tracking-widest uppercase hover:bg-stone-800 transition-all shadow-md inline-flex items-center gap-2"
-          >
-            <span>프로젝트 보기 ↓</span>
-          </a>
-
-          <button
-            onclick="openResumeModal('landing')"
-            class="editor-only px-5 py-3.5 bg-stone-100 hover:bg-stone-200 text-stone-900 text-xs font-bold tracking-wider uppercase transition-all inline-flex items-center gap-2 shadow-sm border border-stone-400 cursor-pointer"
-            title="대문(홈) 상단 배지, 메인 슬로건 및 소개글을 직접 수정합니다"
-          >
-            <span>🏠 대문 문구 직접 수정</span>
-          </button>
-          
-          <button
-            onclick="openResumeModal('resume')"
-            class="editor-only px-5 py-3.5 bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold tracking-wider uppercase transition-all inline-flex items-center gap-2 shadow-sm border border-stone-900 cursor-pointer"
-            title="이력서와 자기소개서 세부 내용을 실시간으로 직접 수정합니다"
-          >
-            <span>✏️ 이력서·자소서 직접 수정</span>
-          </button>
-
-          <button
-            onclick="generatePDF('resume')"
-            class="px-5 py-3.5 bg-white border border-stone-400 text-stone-900 text-xs font-bold tracking-wider uppercase hover:border-stone-950 transition-all inline-flex items-center gap-2 shadow-sm cursor-pointer"
-          >
-            <span>이력서 & 자기소개서 다운로드</span>
-          </button>
-
-          <button
-            onclick="generatePDF('portfolio')"
-            class="px-5 py-3.5 bg-white border border-stone-400 text-stone-900 text-xs font-bold tracking-wider uppercase hover:border-stone-950 transition-all inline-flex items-center gap-2 shadow-sm cursor-pointer"
-          >
-            <span>포트폴리오 북 다운로드</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 모던 스튜디오 트렌드 전용 우측 히어로 비주얼 쇼케이스 -->
-      <div class="trend-hero-showcase grid-cols-12 gap-3 w-full">
-        <div onclick="openModal('proj-01-bakery', 'render', 0)" class="col-span-12 aspect-[16/10] rounded-2xl overflow-hidden shadow-lg border border-stone-200 cursor-pointer group bg-stone-900">
-          <img src="assets/renders/01_베이커리 카페/02_베이커리 진열대.jpg" alt="대표 작품 미리보기" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-        </div>
-        <div onclick="openModal('proj-02-boutique', 'render', 0)" class="col-span-6 aspect-[16/10] rounded-xl overflow-hidden shadow-md border border-stone-200 cursor-pointer group bg-stone-900">
-          <img src="assets/renders/02_의류매장/02_가방 진열대.jpg" alt="여성 의류 매장" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-        </div>
-        <div onclick="openModal('proj-03-perfume', 'render', 0)" class="col-span-6 aspect-[16/10] rounded-xl overflow-hidden shadow-md border border-stone-200 cursor-pointer group bg-stone-900">
-          <img src="assets/renders/03_향수 팝업스토어/05_메인전시.jpg" alt="향수 팝업스토어" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="flex flex-col items-start lg:items-end gap-3 text-[11px] font-mono uppercase tracking-[0.2em] text-[#F2EFE9]/75">
+            <span>AutoCAD · SketchUp · D5 Render</span>
+            <span class="text-[#C5B08E]">SELECTED MONOGRAPH 01 — 03</span>
+            <a href="#portfolio" class="mt-2 inline-flex items-center gap-3 pb-1 border-b border-[#C5B08E]/60 text-[#F2EFE9] hover:text-[#C5B08E] transition-colors">
+              <span>Explore Works</span>
+              <span>↓</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 프로젝트 대형 쇼케이스 -->
-    <section id="portfolio" class="py-20 bg-stone-100/50 border-t border-stone-200">
-      <div class="max-w-7xl mx-auto px-6 sm:px-8 space-y-16">
-        <div class="border-b border-stone-300 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <!-- ② Selected Works (Hairline Index + Inertia Magnetic Preview) -->
+    <section id="portfolio" class="py-24 sm:py-36 ql-bg">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 space-y-14 sm:space-y-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 ql-reveal">
           <div>
-            <span id="web-portfolio-badge" class="text-xs font-mono uppercase tracking-[0.25em] text-stone-500">Core Works</span>
-            <h2 id="portfolio-section-title" class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-950 font-display mt-1">
-              Selected Masterpieces
+            <span id="web-portfolio-badge" class="text-[11px] font-mono uppercase tracking-[0.26em] ql-accent block mb-3">01 / SELECTED WORKS</span>
+            <h2 id="portfolio-section-title" class="font-display text-4xl sm:text-6xl font-light tracking-[-0.02em] ql-text">
+              Spatial <span class="italic">Monograph</span>
             </h2>
           </div>
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <div class="editor-only flex items-center gap-1.5 bg-white border-2 border-stone-900 px-2.5 py-1.5 shadow-sm">
-              <span class="text-xs font-mono font-bold text-stone-900">🎨 레이아웃:</span>
-              <select
-                id="editor-layout-preset-select"
-                onchange="onChangeLayoutPreset(this.value)"
-                class="bg-transparent text-xs font-mono font-bold text-stone-950 focus:outline-none cursor-pointer"
-                title="인쇄에 안전한 밝은 톤 레이아웃을 선택합니다"
-              >
-                <option value="warm-editorial">1. 웜 에디토리얼 (베이지 기본)</option>
-                <option value="warm-minimal">2. 웜 에디토리얼 미니멀 (테두리 제거)</option>
-                <option value="swiss-monograph">3. 스위스 모노그래프 (순백색 도록)</option>
-                <option value="marble-studio">4. 화이트 마블 (대리석 질감)</option>
-                <option value="spatial-3d">5. 3D 전시 패널 (화이트 블랙마블)</option>
-                <option value="modern-trend">6. 모던 인테리어 스튜디오 (트렌드)</option>
-              </select>
-            </div>
-            <div class="editor-only flex items-center gap-1.5 bg-white border-2 border-stone-900 px-2.5 py-1.5 shadow-sm">
-              <span class="text-xs font-mono font-bold text-stone-900">📄 용지:</span>
-              <select
-                id="editor-paper-size-select"
-                onchange="onChangePaperSize(this.value)"
-                class="bg-transparent text-xs font-mono font-bold text-stone-950 focus:outline-none cursor-pointer"
-                title="PDF 인쇄 시 A4 또는 A3 용지 규격을 선택합니다"
-              >
-                <option value="A4">A4 가로 (297×210mm)</option>
-                <option value="A3">A3 가로 (420×297mm)</option>
-              </select>
-            </div>
-            <div class="editor-only flex items-center gap-1.5 bg-white border-2 border-stone-900 px-2.5 py-1.5 shadow-sm">
-              <span class="text-xs font-mono font-bold text-stone-900">🔤 폰트:</span>
-              <select
-                id="editor-font-preset-select"
-                onchange="onChangeFontPreset(this.value)"
-                class="bg-transparent text-xs font-mono font-bold text-stone-950 focus:outline-none cursor-pointer"
-                title="웹 화면 및 PDF 출력 전체 폰트 스타일을 선택합니다"
-              >
-                <option value="pretendard">1. 모던 기본 (Pretendard)</option>
-                <option value="noto-serif">2. 건축 매거진 명조 (Serif)</option>
-                <option value="gowun">3. 감성 에디토리얼 (고운바탕)</option>
-                <option value="suit-space">4. 테크니컬 스튜디오 (Space)</option>
-                <option value="ibm-plex">5. 미니멀 아키텍처 (IBM Plex)</option>
-              </select>
-            </div>
-            <button 
-              type="button"
-              onclick="addNewProject()"
-              class="editor-only px-3.5 py-2 bg-stone-900 hover:bg-stone-800 text-amber-300 hover:text-white border-2 border-stone-900 text-xs font-mono font-bold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
-              title="새로운 프로젝트를 포트폴리오에 추가합니다"
-            >
-              <span>➕</span>
-              <span>새 프로젝트 추가</span>
-            </button>
-            <button 
-              type="button"
-              onclick="openProjectOrderModal()"
-              class="editor-only px-3.5 py-2 bg-white hover:bg-stone-900 hover:text-white border-2 border-stone-900 text-stone-950 text-xs font-mono font-bold transition-all flex items-center gap-2 shadow-sm cursor-pointer group"
-              title="프로젝트 노출 순서를 자유롭게 변경하고 관리합니다"
-            >
-              <span class="text-base group-hover:rotate-180 transition-transform duration-300">⇅</span>
-              <span>순서 변경 / 관리</span>
-              <span class="bg-amber-400 text-stone-950 text-[10px] px-1.5 py-0.5 font-mono font-black shadow-sm">자율 설정</span>
-            </button>
-            <p id="portfolio-categories-summary" class="text-xs text-stone-500 font-mono hidden md:block">
-              <strong class="text-stone-700">포트폴리오 프로젝트 구분</strong>: 뷰티 &amp; 헤어살롱(1), 주거(1), 업무(1), 맞춤 가구(1)
-            </p>
-          </div>
+          <p id="portfolio-categories-summary" class="text-xs font-mono uppercase tracking-[0.16em] ql-muted">
+            F&amp;B · RETAIL · POP-UP EXHIBITION
+          </p>
         </div>
 
-        <div class="space-y-16" id="projects-list">
-          <!-- JS 렌더링 -->
+        <div id="projects-list" class="ql-index-list">
+          <!-- JS 렌더링 (01, 02, 03 헤어라인 인덱스 행) -->
         </div>
       </div>
     </section>
 
-    <!-- 신입 디자이너 프로필 & 서류 다운로드 섹션 -->
-    <section id="designer-profile" class="py-20 bg-white border-t border-b border-stone-200">
-      <div class="max-w-7xl mx-auto px-6 sm:px-8">
-        <div class="bg-stone-50 p-8 sm:p-12 border border-stone-200 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center gap-2 text-xs font-mono uppercase text-stone-500">
-              <span class="w-2 h-2 bg-stone-900"></span>
-              Candidate Profile · 신입 지원자 소개
-            </div>
-            <h2 id="web-profile-name" class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-950 font-display break-keep">
-              김명식 <span id="web-profile-title" class="text-base font-normal text-stone-500 font-sans">| 신입 실내건축 디자이너</span>
+    <!-- ③ Curated Exhibition (Asymmetric Magazine Lookbook) -->
+    <section id="exhibition" class="py-24 sm:py-36 ql-bg-sub ql-hairline-t">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 space-y-16 sm:space-y-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 ql-reveal">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-[0.26em] ql-accent block mb-3">02 / CURATED EXHIBITION</span>
+            <h2 class="font-display text-4xl sm:text-6xl font-light tracking-[-0.02em] ql-text">
+              Light, <span class="italic">Materiality</span> &amp; Void
             </h2>
-            <p id="web-profile-intro" class="text-stone-700 text-sm sm:text-base font-light leading-relaxed break-keep">
-              “서비스경영을 전공하며 익힌 ‘사용자의 시선’과 배움을 두려워하지 않는 성실함을 바탕으로, 기본기부터 탄탄히 다져가는 신입 실내건축 디자이너 김명식입니다. 공간에 머무는 사람의 동선과 분위기를 세심하게 고민하며, AutoCAD 도면 작성과 SketchUp·D5 Render·AI 기반 시각화 역량으로 현장에서 빠르게 흡수하고 성장하는 팀원이 되겠습니다.”
-            </p>
+          </div>
+          <span class="text-[11px] font-mono uppercase tracking-[0.18em] ql-muted">ARCHITECTURAL LOOKBOOK</span>
+        </div>
 
-            <div class="space-y-3 pt-2">
-              <span class="text-xs font-mono font-semibold text-stone-800 uppercase block">Software Proficiency:</span>
-              <div id="web-profile-software" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                <div class="bg-white p-2.5 border border-stone-200">
-                  <div class="flex justify-between font-mono mb-1"><span>AutoCAD</span><span class="font-bold">95%</span></div>
-                  <div class="w-full bg-stone-100 h-1.5"><div class="bg-stone-900 h-1.5" style="width: 95%"></div></div>
-                </div>
-                <div class="bg-white p-2.5 border border-stone-200">
-                  <div class="flex justify-between font-mono mb-1"><span>SketchUp</span><span class="font-bold">95%</span></div>
-                  <div class="w-full bg-stone-100 h-1.5"><div class="bg-stone-900 h-1.5" style="width: 95%"></div></div>
-                </div>
-                <div class="bg-white p-2.5 border border-stone-200">
-                  <div class="flex justify-between font-mono mb-1"><span>D5 Render</span><span class="font-bold">90%</span></div>
-                  <div class="w-full bg-stone-100 h-1.5"><div class="bg-stone-900 h-1.5" style="width: 90%"></div></div>
-                </div>
-                <div class="bg-white p-2.5 border border-stone-200">
-                  <div class="flex justify-between font-mono mb-1"><span>3ds Max</span><span class="font-bold">85%</span></div>
-                  <div class="w-full bg-stone-100 h-1.5"><div class="bg-stone-900 h-1.5" style="width: 85%"></div></div>
-                </div>
-                <div class="bg-white p-2.5 border border-stone-200">
-                  <div class="flex justify-between font-mono mb-1"><span>Photoshop</span><span class="font-bold">90%</span></div>
-                  <div class="w-full bg-stone-100 h-1.5"><div class="bg-stone-900 h-1.5" style="width: 90%"></div></div>
-                </div>
-                <div class="bg-white p-2.5 border border-stone-200">
-                  <div class="flex justify-between font-mono mb-1"><span>InDesign</span><span class="font-bold">85%</span></div>
-                  <div class="w-full bg-stone-100 h-1.5"><div class="bg-stone-900 h-1.5" style="width: 85%"></div></div>
-                </div>
-              </div>
+        <!-- Asymmetric Editorial Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left 4:5 Vertical Close-up -->
+          <div class="lg:col-span-5 space-y-4 ql-reveal cursor-pointer group" onclick="openModal('proj-01-bakery', 'render', 1)">
+            <div class="aspect-[4/5] overflow-hidden ql-bg">
+              <img src="assets/renders/01_베이커리 카페/02_베이커리 진열대.jpg" alt="Bakery Cafe Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" />
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] ql-muted pt-1">
+              <span>PLATE 01 — BAKERY CAFE</span>
+              <span class="ql-accent">4:5 DETAIL</span>
             </div>
           </div>
 
-          <div class="lg:col-span-5 bg-white p-6 border border-stone-200 shadow-sm space-y-5 text-xs">
-            <div class="space-y-2 border-b border-stone-100 pb-4">
-              <span class="font-mono text-stone-500 uppercase font-semibold block">Education &amp; Credentials</span>
-              <div id="web-profile-education" class="space-y-1 text-stone-700">
-                <p>• KD아카데미 컴퓨터 학원(의정부 캠퍼스) AI기반 실내건축 공간설계 (수료)</p>
-                <p>• 경복대학교 서비스경영학과 (졸업)</p>
-                <p>• 1종 보통 보유</p>
+          <!-- Right Pull-quote + 16:9 Wide Panorama -->
+          <div class="lg:col-span-7 space-y-14 lg:pt-12">
+            <blockquote class="ql-reveal py-8 sm:py-12 ql-hairline ql-hairline-t">
+              <p class="ql-kr-serif text-xl sm:text-2xl lg:text-[1.75rem] leading-[1.58] ql-text font-normal break-keep">
+                “화려함보다 중요한 것은 사람이 편하게 움직이는 동선과 여백의 균형입니다. 머무는 사람이 자연스럽게 공간을 신뢰할 수 있도록 기본부터 꼼꼼하게 설계합니다.”
+              </p>
+              <footer class="mt-6 text-[11px] font-mono uppercase tracking-[0.22em] ql-muted">
+                — KIM MYUNG SIK, DESIGN NOTE
+              </footer>
+            </blockquote>
+
+            <div class="space-y-4 ql-reveal cursor-pointer group" onclick="openModal('proj-02-boutique', 'render', 0)">
+              <div class="aspect-[16/9] overflow-hidden ql-bg">
+                <img src="assets/renders/02_의류매장/01_입구.jpg" alt="Womenswear Boutique Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" />
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] ql-muted pt-1">
+                <span>PLATE 02 — WOMENSWEAR BOUTIQUE FACADE</span>
+                <span class="ql-accent">16:9 WIDE</span>
               </div>
             </div>
+          </div>
+        </div>
 
-            <div class="space-y-3">
-              <span class="editor-only font-mono text-stone-500 uppercase font-semibold block">지원 서류 직접 편집 &amp; 원클릭 A4 인쇄</span>
+        <!-- Secondary Asymmetric Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-6">
+          <div class="lg:col-span-7 space-y-4 ql-reveal cursor-pointer group" onclick="openModal('proj-03-perfume', 'render', 0)">
+            <div class="aspect-[16/9] overflow-hidden ql-bg">
+              <img src="assets/renders/03_향수 팝업스토어/01_입구.jpg" alt="Perfume Pop-up Store Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" />
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] ql-muted pt-1">
+              <span>PLATE 03 — PERFUME POP-UP STORE</span>
+              <span class="ql-accent">16:9 EXHIBITION</span>
+            </div>
+          </div>
 
-              <button 
-                type="button" 
-                onclick="openResumeModal('resume')"
-                class="editor-only w-full py-3.5 bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-center block uppercase tracking-wider transition-colors shadow-md flex items-center justify-center gap-2 border border-stone-900 cursor-pointer"
-                title="이력서 인적사항, 학력, 자격증, 소프트웨어 역량 및 자기소개서 4개 항목을 직접 수정합니다"
-              >
-                <span>✏️ 이력서 &amp; 자기소개서 내용 직접 수정하기</span>
-              </button>
-              
-              <button 
-                type="button" 
-                onclick="generatePDF('resume')"
-                class="w-full py-3.5 bg-stone-950 text-white font-semibold text-center block uppercase tracking-wider hover:bg-stone-800 transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>신입 이력서 &amp; 자기소개서 다운로드</span>
-              </button>
+          <div class="lg:col-span-5 space-y-6 lg:pl-8 ql-reveal">
+            <span class="text-[11px] font-mono uppercase tracking-[0.22em] ql-accent block">CIRCULATION &amp; VOID</span>
+            <h3 class="ql-kr-serif text-2xl sm:text-3xl font-normal ql-text leading-[1.42] break-keep">
+              동선의 효율성과 <span class="ql-accent">여백의 미학</span>이 공존하는 상업 공간
+            </h3>
+            <p class="text-sm leading-relaxed ql-muted font-light break-keep">
+              사람이 몰리는 리테일과 팝업 공간일수록 시선의 개방감과 명확한 순환 동선이 중요합니다. 마감재의 물성과 조명 색온도(5500K–2700K)의 대비를 통해 브랜드의 정체성을 공간에 번역합니다.
+            </p>
+            <button type="button" onclick="openModal('proj-03-perfume', 'render', 0)" class="text-[11px] font-mono uppercase tracking-[0.2em] pb-1 border-b border-current/40 hover:opacity-65 transition-opacity cursor-pointer">
+              View Full Monograph →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-              <button 
-                type="button" 
-                onclick="generatePDF('portfolio')"
-                class="w-full py-3 bg-white border border-stone-400 text-stone-900 font-semibold text-center block uppercase tracking-wider hover:border-stone-950 transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer"
-              >
-                <span>포트폴리오 북 다운로드</span>
-              </button>
-              
-              <span class="text-[11px] text-stone-400 block text-center">
-                💡 수정하신 모든 내용이 실시간으로 A4 인쇄물과 웹 화면에 100% 반영됩니다.
-              </span>
+    <!-- ④ About / Designer Profile -->
+    <section id="designer-profile" class="py-24 sm:py-36 ql-bg ql-hairline-t">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div class="lg:col-span-4 ql-reveal space-y-5">
+            <span class="text-[11px] font-mono uppercase tracking-[0.26em] ql-accent block">03 / ARCHITECTURAL PROFILE</span>
+            <p class="font-display text-2xl sm:text-3xl font-light ql-text leading-snug">
+              Spatial Designer <br /><span class="italic ql-muted">&amp; Interior Architect</span>
+            </p>
+            <p class="text-xs font-mono uppercase tracking-[0.18em] ql-muted pt-2">
+              UIJEONGBU · SEOUL METROPOLITAN AREA
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 space-y-12 ql-reveal">
+            <div class="space-y-5 ql-hairline pb-10">
+              <h2 id="web-profile-name" class="ql-kr-serif text-3xl sm:text-4xl font-normal ql-text break-keep">
+                김명식 <span id="web-profile-title" class="font-display text-lg sm:text-xl italic font-normal ql-muted block sm:inline sm:ml-3">— Junior Spatial Designer</span>
+              </h2>
+              <p id="web-profile-intro" class="text-base sm:text-lg font-light leading-relaxed ql-muted break-keep max-w-3xl">
+                “서비스경영을 전공하며 익힌 ‘사용자의 시선’과 배움을 두려워하지 않는 성실함을 바탕으로, 기본기부터 탄탄히 다져가는 신입 실내건축 디자이너 김명식입니다. 공간에 머무는 사람의 동선과 분위기를 세심하게 고민하며, AutoCAD 도면 작성과 SketchUp·D5 Render·AI 기반 시각화 역량으로 현장에서 빠르게 흡수하고 성장하는 팀원이 되겠습니다.”
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+              <div class="space-y-4">
+                <span class="text-[11px] font-mono uppercase tracking-[0.22em] ql-accent block">Education &amp; Credentials</span>
+                <div id="web-profile-education" class="space-y-2.5 text-sm font-light ql-text leading-relaxed">
+                  <p>• KD아카데미 컴퓨터 학원(의정부 캠퍼스) AI기반 실내건축 공간설계 (수료)</p>
+                  <p>• 경복대학교 서비스경영학과 (졸업)</p>
+                  <p>• 1종 보통 보유</p>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <span class="text-[11px] font-mono uppercase tracking-[0.22em] ql-accent block">Technical Stack</span>
+                <div id="web-profile-software" class="grid grid-cols-2 gap-y-3 gap-x-6 text-xs font-mono ql-text">
+                  <div class="flex justify-between py-1.5 ql-hairline"><span>AutoCAD</span><span class="ql-muted">95%</span></div>
+                  <div class="flex justify-between py-1.5 ql-hairline"><span>SketchUp</span><span class="ql-muted">95%</span></div>
+                  <div class="flex justify-between py-1.5 ql-hairline"><span>D5 Render</span><span class="ql-muted">90%</span></div>
+                  <div class="flex justify-between py-1.5 ql-hairline"><span>3ds Max</span><span class="ql-muted">85%</span></div>
+                  <div class="flex justify-between py-1.5 ql-hairline"><span>Photoshop</span><span class="ql-muted">90%</span></div>
+                  <div class="flex justify-between py-1.5 ql-hairline"><span>InDesign</span><span class="ql-muted">85%</span></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- ⑤ Minimalist Editorial Footer -->
+    <footer id="contact" class="py-24 sm:py-32 ql-bg-sub ql-hairline-t">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 space-y-16">
+        <div class="space-y-6 ql-reveal">
+          <span class="text-[11px] font-mono uppercase tracking-[0.26em] ql-accent block">04 / CONTACT &amp; DOSSIER</span>
+          <a href="mailto:maononma@gmail.com" class="font-display text-3xl sm:text-6xl lg:text-7xl font-light tracking-[-0.02em] ql-text hover:opacity-65 transition-opacity inline-block break-all">
+            maononma<span class="italic">@gmail.com</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pt-10 ql-hairline-t ql-reveal">
+          <div class="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onclick="generatePDF('resume')"
+              class="px-6 py-3.5 text-[11px] font-mono uppercase tracking-[0.18em] border border-current/30 ql-text hover:bg-[var(--text)] hover:text-[var(--bg)] transition-colors cursor-pointer"
+            >
+              이력서 · 자기소개서 PDF 다운로드
+            </button>
+            <button
+              type="button"
+              onclick="generatePDF('portfolio')"
+              class="px-6 py-3.5 text-[11px] font-mono uppercase tracking-[0.18em] bg-[var(--text)] text-[var(--bg)] hover:opacity-85 transition-opacity cursor-pointer"
+            >
+              포트폴리오 모노그래프 PDF 다운로드
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6 text-[11px] font-mono uppercase tracking-[0.16em] ql-muted">
+            <span>010-9037-4528</span>
+            <span>UIJEONGBU, KR</span>
+            <span>© 2026 KIM MYUNG SIK</span>
+          </div>
+        </div>
+      </div>
+    </footer>
   </div>
 
   <!-- ======================================================== -->
@@ -564,201 +586,155 @@
   <!-- ======================================================== -->
   <div id="print-area" class="hidden"></div>
 
-  <!-- Modal Container -->
-  <div id="modal-container" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-0 md:p-6">
-    <div class="bg-stone-950 md:bg-white w-full h-full md:h-auto md:max-h-[92vh] max-w-5xl md:border md:border-stone-300 shadow-2xl flex flex-col overflow-y-auto md:overflow-y-auto" onclick="event.stopPropagation()">
-      <div class="sticky top-0 z-20 bg-stone-900 md:bg-white px-4 py-3 md:px-6 md:py-4 border-b border-stone-800 md:border-stone-200 flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-2.5 md:gap-3">
-          <span id="modal-badge" class="px-2.5 py-0.5 text-[11px] md:text-xs font-mono bg-white md:bg-stone-900 text-stone-950 md:text-white uppercase font-semibold">Category</span>
-          <span class="text-xs font-mono text-stone-400 md:text-stone-500 hidden sm:inline">도면 &amp; 렌더 상세 뷰어 (Render / CAD / Detail)</span>
-          <span id="modal-header-seq-mobile" class="text-xs font-mono text-stone-300 sm:hidden">1 / 5</span>
+  <!-- Modal Container: Fullscreen Project Monograph Overlay -->
+  <div id="modal-container" class="fixed inset-0 z-50 hidden overflow-y-auto ql-bg ql-text" onclick="closeModal()">
+    <div class="min-h-screen w-full flex flex-col" onclick="event.stopPropagation()">
+      <!-- Sticky Monograph Header -->
+      <div class="sticky top-0 z-30 backdrop-blur-md bg-[var(--glass)] ql-hairline px-5 sm:px-10 lg:px-16 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+          <span id="modal-badge" class="text-[11px] font-mono uppercase tracking-[0.22em] ql-accent truncate">Category</span>
+          <span class="hidden sm:inline text-[11px] font-mono uppercase tracking-[0.18em] ql-muted">/ ARCHITECTURAL MONOGRAPH</span>
+          <span id="modal-header-seq-mobile" class="text-[11px] font-mono ql-muted sm:hidden">1 / 5</span>
         </div>
-        <button onclick="closeModal()" class="text-stone-200 md:text-stone-600 hover:text-white md:hover:text-stone-950 font-bold text-xs px-3 py-1.5 border border-stone-700 md:border-stone-300 hover:border-white md:hover:border-stone-900 transition-colors bg-stone-800 md:bg-transparent cursor-pointer">
-          ✕ 닫기 (ESC)
-        </button>
+        <div class="flex items-center gap-3">
+          <button id="modal-btn-vr-tour" type="button" onclick="if(currentActiveProject) openPanoramaModal(currentActiveProject.id)" class="hidden px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-[0.18em] border border-[var(--accent)] ql-accent hover:bg-[var(--accent)] hover:text-white transition-colors cursor-pointer">
+            360° VR TOUR
+          </button>
+          <button onclick="closeModal()" class="text-[11px] font-mono uppercase tracking-[0.2em] px-4 py-1.5 border border-current/25 hover:border-current transition-colors cursor-pointer">
+            CLOSE (ESC)
+          </button>
+        </div>
       </div>
 
-      <div class="p-3 sm:p-8 space-y-4 sm:space-y-6 flex-1 flex flex-col justify-start">
-        <div class="space-y-3">
-          <!-- 메인 이미지 / 도면 뷰어 -->
-          <div id="modal-image-wrapper" class="relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/10] max-h-[62vh] md:max-h-none bg-stone-950 overflow-hidden shadow-inner flex items-center justify-center group shrink-0">
-            <img id="modal-image" src="" alt="" class="w-full h-full object-contain md:object-cover transition-all duration-300" />
-            
-            <!-- 좌우 이전/다음 슬라이드 버튼 (모바일/PC 공통 지원) -->
-            <button id="modal-btn-prev-render" onclick="navigateModalMedia(-1)" class="hidden absolute left-2 md:left-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-black text-white p-2.5 md:p-3 rounded-full border border-white/40 transition-all z-20 shadow-lg cursor-pointer" title="이전 (← 키보드 화살표)">
-              <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+      <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-10 lg:px-16 py-8 sm:py-14 space-y-10 flex-1">
+        <!-- 3-Stage Process / Lighting Crossfader Pill Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 ql-hairline pb-4">
+          <div class="flex flex-wrap items-center gap-6 sm:gap-10 text-[11px] font-mono uppercase tracking-[0.18em]">
+            <button type="button" id="stage-pill-cad" onclick="switchMonographStage('cad')" class="ql-stage-pill pb-2 cursor-pointer">
+              01. 2D CAD &amp; MASSING
             </button>
-            <button id="modal-btn-next-render" onclick="navigateModalMedia(1)" class="hidden absolute right-2 md:right-3 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-black text-white p-2.5 md:p-3 rounded-full border border-white/40 transition-all z-20 shadow-lg cursor-pointer" title="다음 (→ 키보드 화살표)">
-              <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            <button type="button" id="stage-pill-day" onclick="switchMonographStage('daylight')" class="ql-stage-pill is-active pb-2 cursor-pointer">
+              02. DAYLIGHT 5500K
+            </button>
+            <button type="button" id="stage-pill-evening" onclick="switchMonographStage('evening')" class="ql-stage-pill pb-2 cursor-pointer">
+              03. EVENING 2700K
+            </button>
+          </div>
+          <span id="modal-stage-note" class="text-[11px] font-mono ql-muted uppercase tracking-[0.14em]">NATURAL DAYLIGHT · 5500K</span>
+        </div>
+
+        <!-- Main Image / Drawing Viewer -->
+        <div class="space-y-4">
+          <div id="modal-image-wrapper" class="relative w-full aspect-[4/3] sm:aspect-[16/9] max-h-[72vh] ql-bg-sub overflow-hidden flex items-center justify-center group">
+            <img id="modal-image" src="" alt="" class="w-full h-full object-contain sm:object-cover lighting-daylight" />
+
+            <button id="modal-btn-prev-render" onclick="navigateModalMedia(-1)" class="hidden absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center bg-black/55 hover:bg-black/85 text-white backdrop-blur-sm transition-all z-20 cursor-pointer" title="이전 (←)">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button id="modal-btn-next-render" onclick="navigateModalMedia(1)" class="hidden absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center bg-black/55 hover:bg-black/85 text-white backdrop-blur-sm transition-all z-20 cursor-pointer" title="다음 (→)">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 5l7 7-7 7"/></svg>
             </button>
 
-            <!-- 우측 하단 태그 (노란색 군더더기 전면 제거, 모바일에서는 숨김) -->
-            <div id="modal-image-tag" class="hidden sm:flex absolute bottom-4 right-4 bg-black/85 text-stone-200 text-xs px-3.5 py-1.5 font-mono border border-stone-700 items-center gap-2 z-10">
+            <div id="modal-image-tag" class="hidden sm:flex absolute bottom-4 right-4 bg-black/75 backdrop-blur-sm text-white/90 text-[10px] px-3 py-1.5 font-mono uppercase tracking-[0.16em] items-center gap-2 z-10">
               3D Render View
             </div>
           </div>
 
-          <!-- ⭐️ [간결한 2D / 3D 전환 툴바 & 연속 순서 인디케이터] ⭐️ -->
-          <div class="flex items-center justify-between gap-2 border-b border-stone-800 md:border-stone-200 pb-2.5 pt-1 flex-wrap">
-            <!-- 2D / 3D 간단 전환 버튼 세트 -->
-            <div class="flex items-center gap-1.5 p-1 bg-stone-900 md:bg-stone-100 border border-stone-800 md:border-stone-300">
-              <button 
-                id="modal-btn-type-3d" 
-                type="button"
-                onclick="jumpToMediaType('3d')" 
-                class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold transition-all shadow-xs bg-stone-800 md:bg-stone-900 text-white cursor-pointer"
-                title="3D 렌더 투시도 구역으로 이동"
-              >
-                <span>3D</span>
-                <span id="modal-badge-count-3d" class="text-[10px] px-1.5 py-0.5 bg-stone-700 md:bg-stone-800 text-stone-200 font-semibold font-mono">2컷</span>
+          <!-- 3D / 2D Quick Toolbar & Sequence -->
+          <div class="flex items-center justify-between gap-3 ql-hairline pb-3 pt-1 flex-wrap">
+            <div class="flex items-center gap-4">
+              <button id="modal-btn-type-3d" type="button" onclick="jumpToMediaType('3d')" class="flex items-center gap-2 px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.14em] transition-all bg-[var(--text)] text-[var(--bg)] cursor-pointer">
+                <span>3D Renders</span>
+                <span id="modal-badge-count-3d" class="text-[10px] opacity-75">2</span>
               </button>
-              <button 
-                id="modal-btn-type-2d" 
-                type="button"
-                onclick="jumpToMediaType('2d')" 
-                class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold transition-all text-stone-400 md:text-stone-700 hover:bg-stone-800 md:hover:bg-stone-200 cursor-pointer"
-                title="2D CAD 실시도면 구역으로 이동"
-              >
-                <span>2D</span>
-                <span id="modal-badge-count-2d" class="text-[10px] px-1.5 py-0.5 bg-stone-800 md:bg-stone-200 text-stone-300 md:text-stone-700 font-semibold font-mono">3종</span>
+              <button id="modal-btn-type-2d" type="button" onclick="jumpToMediaType('2d')" class="flex items-center gap-2 px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.14em] transition-all border border-current/25 ql-muted hover:text-[var(--text)] cursor-pointer">
+                <span>2D CAD</span>
+                <span id="modal-badge-count-2d" class="text-[10px] opacity-75">3</span>
               </button>
             </div>
 
-            <!-- 연속 이어서 보기 순서 안내 & 이전/다음 빠른 이동 + 도면 관리 -->
-            <div class="flex items-center gap-2">
-              <div class="flex items-center bg-stone-900 md:bg-white border border-stone-800 md:border-stone-300 shadow-xs">
-                <button 
-                  type="button"
-                  onclick="navigateModalMedia(-1)" 
-                  class="px-2.5 py-1.5 hover:bg-stone-800 md:hover:bg-stone-100 text-stone-300 md:text-stone-700 hover:text-white md:hover:text-stone-950 transition-colors cursor-pointer flex items-center gap-1 text-xs font-mono font-semibold" 
-                  title="이전 컷으로 이동 (← 키보드 화살표)"
-                >
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
-                  <span class="hidden sm:inline">이전</span>
-                </button>
-                <span id="modal-media-sequence-badge" class="px-2.5 py-1.5 bg-black md:bg-stone-900 text-white text-[11px] font-mono font-bold border-x border-stone-800 whitespace-nowrap">
-                  1 / 5 · 3D 메인
-                </span>
-                <button 
-                  type="button"
-                  onclick="navigateModalMedia(1)" 
-                  class="px-2.5 py-1.5 hover:bg-stone-800 md:hover:bg-stone-100 text-stone-300 md:text-stone-700 hover:text-white md:hover:text-stone-950 transition-colors cursor-pointer flex items-center gap-1 text-xs font-mono font-semibold" 
-                  title="다음 컷으로 이동 (→ 키보드 화살표)"
-                >
-                  <span class="hidden sm:inline">다음</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
-                </button>
+            <div class="flex items-center gap-3">
+              <div class="flex items-center border border-current/20">
+                <button type="button" onclick="navigateModalMedia(-1)" class="px-3 py-1.5 hover:bg-[var(--bg-sub)] transition-colors cursor-pointer text-[11px] font-mono" title="이전">←</button>
+                <span id="modal-media-sequence-badge" class="px-3 py-1.5 text-[11px] font-mono border-x border-current/20 whitespace-nowrap">1 / 5</span>
+                <button type="button" onclick="navigateModalMedia(1)" class="px-3 py-1.5 hover:bg-[var(--bg-sub)] transition-colors cursor-pointer text-[11px] font-mono" title="다음">→</button>
               </div>
-              
-              <button 
-                type="button"
-                onclick="openUploadModal(currentActiveProject.id, 'drawings')" 
-                class="editor-only flex items-center gap-1 px-2.5 py-1.5 text-xs font-mono font-medium text-stone-700 hover:text-stone-950 bg-stone-100 hover:bg-stone-200 border border-stone-300 transition-colors cursor-pointer"
-                title="도면을 추가하거나 필요 없는 도면을 제외(숨김)합니다"
-              >
-                <span>⚙️ 도면 추가/제외</span>
+              <button type="button" onclick="openUploadModal(currentActiveProject.id, 'drawings')" class="editor-only px-3 py-1.5 text-[11px] font-mono border border-current/30 hover:bg-[var(--bg-sub)] cursor-pointer">
+                ⚙️ 도면 관리
               </button>
             </div>
           </div>
 
-          <!-- ⭐️ [이미지 밑에서 골라서 볼 수 있는 3D & 2D 통합 썸네일 스트립] ⭐️ -->
-          <div id="modal-unified-thumbnails" class="flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5 border-b border-stone-800 md:border-stone-200 scrollbar-thin">
-            <!-- JS 동적 생성: 3D 렌더 + 활성 2D 도면 전체 목록 -->
-          </div>
+          <!-- Multi-Angle Gallery Strip -->
+          <div id="modal-unified-thumbnails" class="flex items-center gap-3 overflow-x-auto pb-2 pt-1 ql-hairline scrollbar-thin"></div>
 
-          <!-- ⭐️ [현재 선택된 3D/2D 실무 해설 및 스케일 바 & 즉시 교체/관리 액션 버튼] ⭐️ -->
-          <div id="modal-drawing-info-bar" class="bg-stone-900 md:bg-stone-100 p-2.5 sm:p-3 border border-stone-800 md:border-stone-200 text-xs font-mono flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-3">
-            <div class="flex items-start gap-2.5 sm:gap-3 flex-1 min-w-0">
-              <span id="modal-drawing-scale-badge" class="px-2 py-0.5 bg-stone-800 md:bg-stone-900 text-white font-mono font-bold text-[10.5px] sm:text-[11px] shrink-0">3D PERSPECTIVE</span>
+          <!-- Caption & Editor Bar -->
+          <div id="modal-drawing-info-bar" class="py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3 flex-1 min-w-0">
+              <span id="modal-drawing-scale-badge" class="px-2.5 py-1 border border-current/25 font-mono text-[10px] uppercase tracking-[0.16em] shrink-0">3D PERSPECTIVE</span>
               <div class="flex-1 min-w-0">
-                <span id="modal-drawing-name" class="font-bold text-stone-100 md:text-stone-900 block mb-0.5 truncate sm:overflow-visible">3D 하이퍼리얼 렌더 투시도</span>
-                <p id="modal-drawing-desc" class="text-stone-400 md:text-stone-600 text-[11px] sm:text-[11.5px] font-sans font-light line-clamp-2 sm:line-clamp-none">공간의 마감재 질감과 조명 연출을 실시간 레이트레이싱 기법으로 시각화한 메인 투시도입니다.</p>
+                <span id="modal-drawing-name" class="font-medium text-sm block mb-0.5">3D 하이퍼리얼 렌더 투시도</span>
+                <p id="modal-drawing-desc" class="ql-muted text-xs font-light leading-relaxed"></p>
               </div>
             </div>
 
-            <!-- 액션 버튼 세트: 대표지정 / 2D도면 즉시제외 / 파일교체 / 전체관리 -->
-            <div class="editor-only flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end flex-wrap">
-              <button 
-                id="modal-btn-set-primary"
-                type="button"
-                onclick="setPrimaryFromViewer()"
-                class="hidden px-2.5 py-1.5 bg-stone-800 hover:bg-stone-700 text-stone-200 font-mono font-bold text-xs items-center gap-1.5 shadow-sm transition-colors border border-stone-600 cursor-pointer"
-                title="현재 보고 있는 3D 렌더를 이 프로젝트의 대표 메인 썸네일로 지정합니다"
-              >
-                <span>⭐ 대표 썸네일로 지정</span>
-              </button>
-              
-              <!-- ⭐️ [2D 도면 열람 중 원클릭 제외 버튼] ⭐️ -->
-              <button 
-                id="modal-btn-exclude-drawing"
-                type="button"
-                onclick="excludeCurrentDrawing()"
-                class="hidden px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-mono font-bold text-xs items-center gap-1 shadow-sm transition-colors cursor-pointer"
-                title="이 2D 도면을 포트폴리오 및 미리보기에서 제외(숨김)합니다"
-              >
-                <span>🚫 이 도면 제외</span>
-              </button>
-
+            <div class="editor-only flex items-center gap-2 shrink-0 flex-wrap">
+              <button id="modal-btn-set-primary" type="button" onclick="setPrimaryFromViewer()" class="hidden px-2.5 py-1.5 bg-stone-800 text-stone-100 font-mono text-xs cursor-pointer">⭐ 대표 썸네일</button>
+              <button id="modal-btn-exclude-drawing" type="button" onclick="excludeCurrentDrawing()" class="hidden px-2.5 py-1.5 bg-rose-50 text-rose-700 border border-rose-300 font-mono text-xs cursor-pointer">🚫 도면 제외</button>
               <input type="file" id="direct-viewer-file-input" accept="image/*,.svg" class="hidden" onchange="onDirectViewerFileSelected(event)">
-              <button 
-                type="button"
-                onclick="document.getElementById('direct-viewer-file-input').click()" 
-                class="px-2.5 py-1.5 bg-stone-900 text-white hover:bg-stone-800 text-xs font-mono font-bold flex items-center gap-1 shadow-sm transition-colors border border-stone-800 cursor-pointer"
-                title="현재 열려있는 도면 또는 이미지를 내 파일로 바로 교체합니다"
-              >
-                <span>📤 파일 교체</span>
-              </button>
-              <button 
-                type="button"
-                onclick="openUploadModal(currentActiveProject.id)" 
-                class="px-2.5 py-1.5 bg-white text-stone-800 hover:bg-stone-50 border border-stone-300 text-xs font-mono font-semibold flex items-center gap-1 shadow-sm transition-colors cursor-pointer"
-                title="이 프로젝트의 3D 렌더 다중 추가 및 2D 도면 자율 추가/빼기(제외)를 관리합니다"
-              >
-                <span>⚙️ 전체 관리</span>
-              </button>
+              <button type="button" onclick="document.getElementById('direct-viewer-file-input').click()" class="px-2.5 py-1.5 bg-stone-900 text-white text-xs font-mono cursor-pointer">📤 파일 교체</button>
+              <button type="button" onclick="openUploadModal(currentActiveProject.id)" class="px-2.5 py-1.5 border border-current/30 text-xs font-mono cursor-pointer">⚙️ 전체 관리</button>
             </div>
           </div>
         </div>
 
-        <div class="hidden md:grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4 border-t border-stone-200">
-          <div class="lg:col-span-8 space-y-5">
+        <!-- Monograph Editorial Details + Architectural Specs + Material Swatches -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-8 ql-hairline-t">
+          <div class="lg:col-span-7 space-y-8">
             <div>
-              <h2 id="modal-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-950 font-display break-keep">Project Title</h2>
-              <p id="modal-subtitle" class="text-xs font-mono text-stone-500 mt-1">Designer & Duration</p>
+              <h2 id="modal-title" class="ql-kr-serif text-3xl sm:text-4xl font-normal tracking-[-0.02em] ql-text break-keep">Project Title</h2>
+              <p id="modal-subtitle" class="text-xs font-mono uppercase tracking-[0.18em] ql-muted mt-2">Designer &amp; Duration</p>
             </div>
 
-            <div class="space-y-2">
-              <h4 class="text-xs uppercase font-mono text-stone-400 font-semibold tracking-wider">01. 공간 기획 의도 & 콘셉트 (Concept Note)</h4>
-              <p id="modal-concept" class="text-sm sm:text-base text-stone-700 font-light leading-relaxed break-keep"></p>
+            <div class="space-y-3">
+              <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] ql-accent">01. Concept &amp; Spatial Narrative</h4>
+              <p id="modal-concept" class="text-sm sm:text-base ql-text font-light leading-relaxed break-keep"></p>
             </div>
 
-            <div class="space-y-2">
-              <h4 class="text-xs uppercase font-mono text-stone-400 font-semibold tracking-wider">02. 공간 설계 핵심 포인트 (Key Spatial Points)</h4>
-              <ul id="modal-features" class="space-y-1.5 text-xs sm:text-sm text-stone-600 font-light"></ul>
+            <div class="space-y-3">
+              <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] ql-accent">02. Zoning &amp; Key Spatial Points</h4>
+              <ul id="modal-features" class="space-y-2.5 text-sm ql-muted font-light leading-relaxed"></ul>
             </div>
           </div>
 
-          <div class="lg:col-span-4 bg-stone-50 p-6 border border-stone-200 space-y-4 text-xs">
-            <h4 class="font-mono text-stone-700 uppercase font-bold">프로젝트 제원 (Project Data)</h4>
-            <div class="space-y-2 border-b border-stone-200 pb-3">
-              <div class="flex justify-between"><span class="text-stone-400">면적 / 스케일:</span><span id="modal-area" class="font-mono font-medium"></span></div>
-              <div class="flex justify-between"><span class="text-stone-400">제작 기간:</span><span id="modal-year" class="font-mono"></span></div>
-              <div class="flex justify-between"><span class="text-stone-400">프로젝트 성격:</span><span id="modal-location"></span></div>
+          <div class="lg:col-span-5 space-y-8 lg:pl-8 lg:border-l border-[var(--hairline)]">
+            <div class="space-y-4">
+              <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] ql-accent">Architectural Specifications</h4>
+              <div class="space-y-2.5 text-xs font-mono">
+                <div class="flex justify-between py-1.5 ql-hairline"><span class="ql-muted">AREA / SCALE</span><span id="modal-area" class="ql-text"></span></div>
+                <div class="flex justify-between py-1.5 ql-hairline"><span class="ql-muted">CEILING HEIGHT (CH)</span><span id="modal-ch" class="ql-text">CH 2,850 – 3,400mm</span></div>
+                <div class="flex justify-between py-1.5 ql-hairline"><span class="ql-muted">EYE LEVEL (EL)</span><span id="modal-el" class="ql-text">EL +1,550mm</span></div>
+                <div class="flex justify-between py-1.5 ql-hairline"><span class="ql-muted">YEAR / DURATION</span><span id="modal-year" class="ql-text"></span></div>
+                <div class="flex justify-between py-1.5 ql-hairline"><span class="ql-muted">TYPOLOGY</span><span id="modal-location" class="ql-text"></span></div>
+              </div>
             </div>
-            
-            <!-- ⭐️ 2D CAD 4대 도면 검증 체계 퀵링크 ⭐️ -->
-            <div class="border-b border-stone-200 pb-3 space-y-2">
-              <span class="text-stone-400 block font-mono">📐 2D CAD 실시도면 4종 체계:</span>
+
+            <!-- Material Palette Swatches -->
+            <div class="space-y-3">
+              <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] ql-accent">Material &amp; Finish Palette</h4>
+              <div id="modal-material-swatches" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+              <div id="modal-materials" class="flex flex-wrap gap-1.5 pt-1"></div>
+            </div>
+
+            <!-- 2D CAD Quick Links -->
+            <div class="space-y-2.5">
+              <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] ql-accent">2D CAD Documentation</h4>
               <div id="modal-cad-list" class="space-y-1.5 font-mono text-[11px]"></div>
             </div>
 
-            <div>
-              <span class="text-stone-400 block mb-1.5 font-mono">사용 소프트웨어 (Tools):</span>
-              <div id="modal-tools" class="flex flex-wrap gap-1.5"></div>
-            </div>
-            <div class="pt-2">
-              <span class="text-stone-400 block mb-1.5 font-mono">적용 마감재 스펙 (Materials):</span>
-              <div id="modal-materials" class="flex flex-wrap gap-1.5"></div>
+            <div class="space-y-2">
+              <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] ql-accent">Software Pipeline</h4>
+              <div id="modal-tools" class="flex flex-wrap gap-2"></div>
             </div>
           </div>
         </div>
@@ -1965,7 +1941,7 @@
   "heroDesc": "배움의 의지가 있는 성실한 신입 인테리어",
   "projectSectionTitle": "Selected Masterpieces",
   "projectSectionBadge": "Core Works",
-  "layoutPreset": "modern-trend",
+  "layoutPreset": "exhibition-gallery",
   "paperSize": "A4",
   "fontPreset": "pretendard"
 };
@@ -2362,227 +2338,103 @@
     // ========================================================
     function renderProjects() {
       const listEl = document.getElementById('projects-list');
-      const layoutPreset = (typeof LANDING_DATA !== 'undefined' && LANDING_DATA.layoutPreset) ? LANDING_DATA.layoutPreset : 'modern-trend';
-      const isBento = (layoutPreset === 'modern-trend');
-      listEl.className = isBento ? 'grid grid-cols-1 lg:grid-cols-12 gap-7' : 'space-y-16';
+      if (!listEl) return;
+      listEl.className = 'ql-index-list';
       listEl.innerHTML = PROJECTS.map((p, idx) => {
         const thumb = getProjectThumbnail(p);
-        const hoverDrawing = getProjectHoverDrawing(p);
-        const activeDrawings = p.drawings.filter(d => d.enabled);
+        const activeDrawings = (p.drawings || []).filter(d => d.enabled);
         const rendersCount = p.renders ? p.renders.length : 1;
-        const bentoCardClass = isBento ? (idx === 0 ? 'lg:col-span-12 grid grid-cols-1 lg:grid-cols-12' : 'lg:col-span-6 flex flex-col') : 'grid grid-cols-1 lg:grid-cols-12';
-        const imgColClass = isBento ? (idx === 0 ? 'lg:col-span-7' : 'w-full') : 'lg:col-span-7';
-        const infoColClass = isBento ? (idx === 0 ? 'lg:col-span-5 p-6 sm:p-10' : 'w-full flex-1 p-5 sm:p-8') : 'lg:col-span-5 p-5 sm:p-10';
+        const safeThumb = (thumb || '').replace(/'/g, "\\'");
+        const safeCaption = `${p.number} · ${p.categoryName}`.replace(/'/g, "\\'");
 
         return `
-        <div class="portfolio-card bg-white border border-stone-200 shadow-sm overflow-hidden ${bentoCardClass} transition-all hover:border-stone-400">
-          <div 
-            onclick="openModal('${p.id}', 'render', 0)"
-            class="${imgColClass} relative aspect-[16/10] bg-stone-950 cursor-pointer group overflow-hidden"
-          >
-            <img
-              src="${thumb}"
-              alt="${p.title}"
-              class="w-full h-full object-cover transition-all duration-700 ease-out sm:group-hover:opacity-30 sm:group-hover:scale-103"
-            />
-            ${hoverDrawing ? `
-              <div class="hidden sm:flex absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none bg-white items-center justify-center p-2 border-2 border-stone-900 shadow-inner">
-                <img 
-                  src="${hoverDrawing.image}" 
-                  alt="도면 투과 미리보기"
-                  class="w-full h-full object-contain"
-                />
-                <span class="absolute bottom-4 right-4 px-3 py-1 text-[11px] uppercase font-mono tracking-widest bg-stone-950 text-white border border-stone-800 font-bold shadow-md flex items-center gap-1.5">
-                  ${ARCH_ICONS.floor}
-                  <span>CAD 도면 투과 (${hoverDrawing.title.split(' ')[0]} ${hoverDrawing.title.split(' ')[1] || ''})</span>
-                </span>
-              </div>
-            ` : ''}
-
-            <!-- ⭐️ 이미지 위 단정한 단일 배지: 프로젝트 번호 & 분류 (불필요 배지 전면 제거) ⭐️ -->
-            <div class="absolute top-3 left-3 z-10 pointer-events-none">
-              <span id="card-badge-${p.id}" class="px-2.5 py-1 text-[11px] sm:text-xs font-mono font-semibold uppercase bg-stone-950/90 backdrop-blur-md text-stone-100 shadow-md pointer-events-auto">
-                ${p.number} · ${p.categoryName}
+        <article
+          class="ql-index-row ql-reveal group py-10 sm:py-14 cursor-pointer"
+          onclick="openModal('${p.id}', 'render', 0)"
+          onmouseenter="showMagneticPreview('${safeThumb}', '${safeCaption}')"
+          onmouseleave="hideMagneticPreview()"
+        >
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-baseline">
+            <!-- Index Number & Mobile Thumbnail -->
+            <div class="lg:col-span-2 flex items-center justify-between lg:block">
+              <span class="font-mono text-xs sm:text-sm tracking-[0.22em] ql-accent">
+                ${String(idx + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}
               </span>
+              <span class="lg:hidden font-mono text-[11px] uppercase tracking-[0.16em] ql-muted">${p.year}</span>
             </div>
-          </div>
 
-          <div class="${infoColClass} flex flex-col justify-between space-y-5 sm:space-y-6">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-mono text-stone-500 border-b border-stone-100 pb-2">
-                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                  <span class="px-2 py-0.5 bg-stone-900 text-white font-mono font-bold text-[11px] shadow-sm shrink-0">
-                    순서 #0${idx + 1}
-                  </span>
-                  <span class="text-xs font-mono text-stone-500 font-semibold shrink-0">${p.number}</span>
-                  <span class="text-stone-300">·</span>
-                  <span id="card-tag-${p.id}" class="text-stone-700 font-semibold truncate max-w-[140px] sm:max-w-none">${p.categoryName}</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span id="card-area-${p.id}" class="px-2 py-0.5 bg-stone-100 border border-stone-300 text-stone-900 font-bold text-[11px] shadow-2xs inline-flex items-center gap-1">
-                    ${ARCH_ICONS.area}
-                    <span>${p.area || '-'}</span>
-                  </span>
-                  <span class="shrink-0 text-stone-500">${p.year}</span>
-                </div>
-              </div>
+            <!-- Mobile / Tablet Thumbnail (Hidden on Desktop where Magnetic Preview works) -->
+            <div class="lg:hidden aspect-[16/10] w-full overflow-hidden ql-bg-sub">
+              <img src="${thumb}" alt="${p.title}" class="w-full h-full object-cover" />
+            </div>
 
-              <!-- 프로젝트 관리 액션 툴바 (순서 변경, 명칭/스튜디오 수정, 포트폴리오 제외) -->
-              <div class="editor-only flex items-center justify-between gap-2 flex-wrap bg-stone-50 p-2 border border-stone-200">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[11px] font-mono text-stone-500 font-bold px-1">순서:</span>
-                  <div class="flex items-center bg-white border border-stone-300 p-0.5 shadow-xs">
-                    <button 
-                      type="button"
-                      onclick="event.stopPropagation(); moveProject('${p.id}', -1)"
-                      ${idx === 0 ? 'disabled' : ''}
-                      class="px-2 py-0.5 text-xs font-mono font-bold transition-all flex items-center gap-1 ${idx === 0 ? 'opacity-25 cursor-not-allowed text-stone-400' : 'hover:bg-stone-900 hover:text-white text-stone-800 cursor-pointer'}"
-                      title="${idx === 0 ? '가장 첫 번째 프로젝트입니다' : '이 프로젝트를 이전(위) 순서로 이동'}"
-                    >
-                      <span>▲</span><span>위로</span>
-                    </button>
-                    <span class="text-stone-300 text-xs">|</span>
-                    <button 
-                      type="button"
-                      onclick="event.stopPropagation(); moveProject('${p.id}', 1)"
-                      ${idx === PROJECTS.length - 1 ? 'disabled' : ''}
-                      class="px-2 py-0.5 text-xs font-mono font-bold transition-all flex items-center gap-1 ${idx === PROJECTS.length - 1 ? 'opacity-25 cursor-not-allowed text-stone-400' : 'hover:bg-stone-900 hover:text-white text-stone-800 cursor-pointer'}"
-                      title="${idx === PROJECTS.length - 1 ? '가장 마지막 프로젝트입니다' : '이 프로젝트를 다음(아래) 순서로 이동'}"
-                    >
-                      <span>아래로</span><span>▼</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-1.5">
-                  <button 
-                    onclick="openUploadModal('${p.id}', 'info')"
-                    title="프로젝트 명칭, 공간 분류, 평형 및 기획 콘셉트 실시간 변경"
-                    class="text-xs font-mono font-semibold text-stone-700 hover:text-stone-950 bg-white hover:bg-stone-100 border border-stone-300 px-2.5 py-1 transition-colors flex items-center gap-1 shadow-xs cursor-pointer"
-                  >
-                    <span>✏️ 명칭 / 설명 수정</span>
-                  </button>
-
-                  <button 
-                    type="button"
-                    onclick="deleteProject('${p.id}')"
-                    title="이 프로젝트를 포트폴리오에서 제외(삭제)합니다"
-                    class="text-xs font-mono font-semibold text-rose-600 hover:text-rose-700 bg-white hover:bg-rose-50 border border-stone-300 hover:border-rose-300 px-2.5 py-1 transition-colors flex items-center gap-1 shadow-xs cursor-pointer"
-                  >
-                    <span>🗑️ 제외</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- 프로젝트 메인 제목 (단독 전폭 배치 + 단어 단위 줄바꿈 break-keep) -->
-              <div>
-                <h3 id="card-title-${p.id}" class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-950 font-display break-keep leading-snug w-full">
-                  ${p.title}
-                </h3>
-              </div>
-
-              <!-- 기획 콘셉트 설명 (단어 단위 줄바꿈 break-keep) -->
-              <p id="card-concept-${p.id}" class="text-stone-600 text-sm leading-relaxed font-light break-keep">
+            <!-- Title & Concept -->
+            <div class="lg:col-span-6 space-y-3">
+              <h3 id="card-title-${p.id}" class="ql-row-title ql-kr-serif text-2xl sm:text-4xl font-normal tracking-[-0.02em] ql-text break-keep">
+                ${p.title}
+              </h3>
+              <p id="card-concept-${p.id}" class="text-sm font-light ql-muted leading-relaxed line-clamp-2 break-keep max-w-2xl">
                 ${p.concept}
               </p>
-              
-              <!-- ⭐️ [자율 구성된 2D CAD 도면 바로가기 버튼 세트] ⭐️ -->
-              <div class="space-y-1.5 pt-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-mono text-stone-500 font-semibold uppercase">
-                    2D 실시도면 세트 (${activeDrawings.length}종 수록):
-                  </span>
-                  <span class="text-[10px] font-mono text-stone-400">클릭 시 즉시 열람</span>
-                </div>
-
-                ${activeDrawings.length > 0 ? `
-                  <div class="grid grid-cols-2 sm:grid-cols-${Math.min(activeDrawings.length, 4)} gap-1.5">
-                    ${activeDrawings.map(d => {
-                      const icon = ARCH_ICONS[d.key] || ARCH_ICONS.doc;
-                      const shortTitle = d.title.split(' ')[0] + (d.title.split(' ')[1] ? ' ' + d.title.split(' ')[1] : '');
-                      return `
-                        <button 
-                          onclick="openModal('${p.id}', '${d.id}')" 
-                          class="px-2.5 py-2 bg-stone-50 hover:bg-stone-900 hover:text-white border border-stone-200 text-[11px] font-mono transition-all text-left group flex items-center justify-between gap-1.5"
-                          title="${d.title} 열람"
-                        >
-                          <span class="font-bold text-stone-800 group-hover:text-white truncate flex items-center gap-1.5">${icon}<span class="truncate">${shortTitle}</span></span>
-                          <span class="text-stone-400 group-hover:text-stone-200 text-[10px] shrink-0">↗</span>
-                        </button>
-                      `;
-                    }).join('')}
-                  </div>
-                ` : `
-                  <div class="p-3 bg-stone-50 border border-dashed border-stone-300 text-stone-500 font-mono text-xs flex items-center justify-between">
-                    <span>현재 포함된 2D 도면이 없습니다.</span>
-                    <button onclick="openUploadModal('${p.id}', 'drawings')" class="text-stone-900 font-bold underline">도면 추가하기</button>
-                  </div>
-                `}
-              </div>
             </div>
 
-            <div class="pt-4 border-t border-stone-200 space-y-4">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-mono text-stone-500">사용 툴:</span>
-                <div class="flex flex-wrap gap-1">
-                  ${p.tools.map(t => `<span class="px-2 py-0.5 font-mono bg-stone-100 text-stone-700 text-[11px]">${t}</span>`).join('')}
-                </div>
+            <!-- Architectural Meta & Quick Actions -->
+            <div class="lg:col-span-4 flex flex-col lg:items-end justify-between gap-4">
+              <div class="flex flex-wrap lg:justify-end items-center gap-x-4 gap-y-1.5 text-[11px] font-mono uppercase tracking-[0.16em] ql-muted">
+                <span id="card-tag-${p.id}" class="ql-text">${p.categoryName}</span>
+                <span>·</span>
+                <span id="card-area-${p.id}">${p.area || '-'}</span>
+                <span class="hidden lg:inline">·</span>
+                <span class="hidden lg:inline">${p.year}</span>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <button
-                  onclick="openModal('${p.id}', 'render', 0)"
-                  class="viewer-expand w-full py-3.5 bg-stone-950 text-white text-xs font-semibold uppercase tracking-wider hover:bg-stone-800 transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
-                >
-                  <span>3D 렌더 &amp; 2D 도면 뷰어</span>
-                  <span>→</span>
-                </button>
-                <button
-                  onclick="openUploadModal('${p.id}')"
-                  class="editor-only w-full py-3.5 bg-stone-100 hover:bg-stone-200 text-stone-900 border border-stone-300 text-xs font-mono font-bold tracking-tight transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
-                  title="3D 렌더 다중 등록 및 2D 캐드 도면 자율 추가/빼기를 관리합니다"
-                >
-                  <span>⚙️ 도면 추가/제외 &amp; 렌더 관리</span>
-                </button>
+
+              <div class="flex flex-wrap lg:justify-end items-center gap-3 text-[11px] font-mono uppercase tracking-[0.16em]">
+                <span class="ql-muted">${rendersCount} Renders · ${activeDrawings.length} CAD</span>
+                ${p.panorama ? `
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); openPanoramaModal('${p.id}')"
+                    class="px-2.5 py-1 border border-[var(--accent)] ql-accent hover:bg-[var(--accent)] hover:text-white transition-colors cursor-pointer"
+                  >
+                    360° VR
+                  </button>
+                ` : ''}
+                <span class="ql-accent group-hover:translate-x-1 transition-transform">Monograph →</span>
               </div>
-              ${p.panorama ? `
-                <button
-                  type="button"
-                  onclick="openPanoramaModal('${p.id}')"
-                  class="w-full py-3 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
-                  title="마우스로 사방을 둘러보는 360° VR 파노라마 뷰어를 엽니다"
-                >
-                  <span>${ARCH_ICONS.orbit}</span>
-                  <span>360° VR 공간 둘러보기</span>
-                </button>
-              ` : ''}
+
+              <!-- 관리자 전용 편집 버튼 (방문자 화면에서는 완전 숨김) -->
+              <div class="editor-only flex flex-wrap items-center gap-1.5 pt-2" onclick="event.stopPropagation()">
+                <button type="button" onclick="moveProject('${p.id}', -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 text-[11px] font-mono border border-current/25 ${idx === 0 ? 'opacity-30' : 'cursor-pointer'}">▲</button>
+                <button type="button" onclick="moveProject('${p.id}', 1)" ${idx === PROJECTS.length - 1 ? 'disabled' : ''} class="px-2 py-1 text-[11px] font-mono border border-current/25 ${idx === PROJECTS.length - 1 ? 'opacity-30' : 'cursor-pointer'}">▼</button>
+                <button type="button" onclick="openUploadModal('${p.id}', 'info')" class="px-2.5 py-1 text-[11px] font-mono border border-current/25 cursor-pointer">✏️ 수정</button>
+                <button type="button" onclick="openUploadModal('${p.id}', 'drawings')" class="px-2.5 py-1 text-[11px] font-mono border border-current/25 cursor-pointer">📐 도면/렌더</button>
+                <button type="button" onclick="deleteProject('${p.id}')" class="px-2.5 py-1 text-[11px] font-mono text-rose-500 border border-rose-500/40 cursor-pointer">🗑️ 제외</button>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
         `;
       }).join('');
       attachSpatial3DTilt();
       initScrollReveal();
+      initMagneticPreview();
     }
 
     function initScrollReveal() {
-      if (document.body.getAttribute('data-layout') !== 'modern-trend') return;
-      const targets = document.querySelectorAll('#projects-list .portfolio-card, #designer-profile > div > div');
-      if (!('IntersectionObserver' in window)) return;
+      const targets = document.querySelectorAll('.ql-reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('is-revealed'));
+        return;
+      }
       const obs = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.classList.remove('scroll-reveal-pending');
-            entry.target.classList.add('scroll-reveal-visible');
+            entry.target.classList.add('is-revealed');
             obs.unobserve(entry.target);
           }
         });
       }, { threshold: 0.08 });
-      targets.forEach((el, idx) => {
-        if (idx > 0) {
-          el.classList.add('scroll-reveal-pending');
-          obs.observe(el);
-        }
-      });
+      targets.forEach(el => obs.observe(el));
     }
 
     function attachSpatial3DTilt() {
@@ -2646,7 +2498,8 @@
               padding: 6mm !important;
             }
             #print-area.print-theme-spatial-3d .print-card-page,
-            #print-area.print-theme-modern-trend .print-card-page { background: #ffffff !important; color: #18181b !important; padding: 6mm !important; }
+            #print-area.print-theme-modern-trend .print-card-page,
+            #print-area.print-theme-exhibition-gallery .print-card-page { background: #ffffff !important; color: #18181b !important; padding: 6mm !important; }
           }
         `;
 
@@ -3840,8 +3693,8 @@
       const secBadgeEl = document.getElementById('web-portfolio-badge');
       if (secBadgeEl) secBadgeEl.innerText = LANDING_DATA.projectSectionBadge || 'Core Works';
 
-      const allowedLayouts = ['warm-editorial', 'warm-minimal', 'swiss-monograph', 'marble-studio', 'spatial-3d', 'modern-trend'];
-      const layoutPreset = allowedLayouts.includes(LANDING_DATA.layoutPreset) ? LANDING_DATA.layoutPreset : 'modern-trend';
+      const allowedLayouts = ['warm-editorial', 'warm-minimal', 'swiss-monograph', 'marble-studio', 'spatial-3d', 'modern-trend', 'exhibition-gallery'];
+      const layoutPreset = allowedLayouts.includes(LANDING_DATA.layoutPreset) ? LANDING_DATA.layoutPreset : 'exhibition-gallery';
       LANDING_DATA.layoutPreset = layoutPreset;
       document.body.setAttribute('data-layout', layoutPreset);
       const layoutSelect = document.getElementById('editor-layout-preset-select');
@@ -4018,19 +3871,52 @@
       }
 
       document.getElementById('modal-features').innerHTML = p.features.map(f => `
-        <li class="flex items-start gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-stone-900 mt-1.5 flex-shrink-0"></span>
+        <li class="flex items-start gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] mt-2 flex-shrink-0"></span>
           <span>${f}</span>
         </li>
       `).join('');
 
       document.getElementById('modal-tools').innerHTML = p.tools.map(t => `
-        <span class="px-2 py-1 font-mono bg-white border border-stone-300 font-medium">${t}</span>
+        <span class="px-2.5 py-1 font-mono text-[11px] border border-[var(--hairline)] ql-text">${t}</span>
       `).join('');
 
       document.getElementById('modal-materials').innerHTML = p.materials.map(m => `
-        <span class="px-2 py-0.5 bg-stone-200 text-stone-700">${m}</span>
+        <span class="px-2.5 py-1 text-[11px] font-mono ql-bg-sub ql-muted">${m}</span>
       `).join('');
+
+      // Material Palette Swatches
+      const swatchEl = document.getElementById('modal-material-swatches');
+      if (swatchEl) {
+        const resolveSwatchColor = (label) => {
+          const s = label.toLowerCase();
+          if (s.includes('우드') || s.includes('오크') || s.includes('월넛') || s.includes('wood') || s.includes('목')) return '#B69470';
+          if (s.includes('브론즈') || s.includes('황동') || s.includes('골드') || s.includes('메탈') || s.includes('스틸')) return '#9C8765';
+          if (s.includes('유리') || s.includes('미러') || s.includes('glass') || s.includes('mirror')) return '#CBD5E1';
+          if (s.includes('대리석') || s.includes('석회') || s.includes('라임') || s.includes('스톤') || s.includes('stone')) return '#DFDAD0';
+          if (s.includes('콘크리트') || s.includes('노출') || s.includes('미장')) return '#8E8B84';
+          if (s.includes('블랙') || s.includes('흑') || s.includes('black')) return '#242423';
+          return '#C8BEB0';
+        };
+        swatchEl.innerHTML = (p.materials || []).slice(0, 6).map(m => `
+          <div class="flex items-center gap-2.5 p-2 border border-[var(--hairline)]">
+            <span class="w-6 h-6 shrink-0 border border-black/10" style="background-color: ${resolveSwatchColor(m)}"></span>
+            <span class="text-[10px] font-mono ql-text truncate" title="${m}">${m}</span>
+          </div>
+        `).join('');
+      }
+
+      // 360 VR Button Toggle
+      const vrBtn = document.getElementById('modal-btn-vr-tour');
+      if (vrBtn) {
+        if (p.panorama) vrBtn.classList.remove('hidden');
+        else vrBtn.classList.add('hidden');
+      }
+
+      // 3-Stage Process / Lighting Pill Reset
+      if (typeof updateStagePillState === 'function') {
+        updateStagePillState(initialView === 'render' ? 'daylight' : 'cad');
+      }
 
       // ⭐️ [3D 렌더 & 2D 도면 초고속 부드러운 전환을 위한 사전 로딩] ⭐️
       preloadProjectMedia(p);
@@ -4040,7 +3926,7 @@
 
       const modalEl = document.getElementById('modal-container');
       modalEl.classList.remove('hidden');
-      modalEl.classList.add('flex');
+      modalEl.classList.add('block');
       document.body.style.overflow = 'hidden';
     }
 
@@ -4402,7 +4288,7 @@
     function closeModal() {
       const modalEl = document.getElementById('modal-container');
       modalEl.classList.add('hidden');
-      modalEl.classList.remove('flex');
+      modalEl.classList.remove('flex', 'block');
       document.body.style.overflow = 'unset';
     }
 
@@ -8093,10 +7979,10 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       if (savedLanding) {
         LANDING_DATA = Object.assign({}, DEFAULT_LANDING_DATA, savedLanding);
       }
-      if (!localStorage.getItem('kd_trend_v2_applied')) {
-        LANDING_DATA.layoutPreset = 'modern-trend';
+      if (!localStorage.getItem('kd_exhibition_v1_applied')) {
+        LANDING_DATA.layoutPreset = 'exhibition-gallery';
         saveLandingData();
-        localStorage.setItem('kd_trend_v2_applied', 'true');
+        localStorage.setItem('kd_exhibition_v1_applied', 'true');
       }
       updateLandingWebDOM();
 
@@ -8453,7 +8339,124 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       }
     });
 
-    // 모드 초기화 실행
+    // ========================================================
+    // ⭐️ [Quiet Luxury Gallery: Theme, Magnetic Preview, 3-Stage Crossfader] ⭐️
+    // ========================================================
+    function initGalleryTheme() {
+      const saved = localStorage.getItem('ql_gallery_theme') || 'alabaster';
+      document.documentElement.setAttribute('data-theme', saved);
+      const label = document.getElementById('theme-toggle-label');
+      if (label) {
+        label.innerText = saved === 'obsidian' ? 'OBSIDIAN NOIR' : 'ALABASTER STONE';
+      }
+    }
+
+    function toggleGalleryTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'alabaster';
+      const next = cur === 'alabaster' ? 'obsidian' : 'alabaster';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ql_gallery_theme', next);
+      const label = document.getElementById('theme-toggle-label');
+      if (label) {
+        label.innerText = next === 'obsidian' ? 'OBSIDIAN NOIR' : 'ALABASTER STONE';
+      }
+    }
+
+    function updateStagePillState(stage) {
+      const cadBtn = document.getElementById('stage-pill-cad');
+      const dayBtn = document.getElementById('stage-pill-day');
+      const eveBtn = document.getElementById('stage-pill-evening');
+      const noteEl = document.getElementById('modal-stage-note');
+      const imgEl = document.getElementById('modal-image');
+      [cadBtn, dayBtn, eveBtn].forEach(b => b && b.classList.remove('is-active'));
+      if (imgEl) imgEl.classList.remove('lighting-daylight', 'lighting-evening');
+
+      if (stage === 'cad') {
+        if (cadBtn) cadBtn.classList.add('is-active');
+        if (noteEl) noteEl.innerText = '2D ARCHITECTURAL CAD & MASSING';
+      } else if (stage === 'evening') {
+        if (eveBtn) eveBtn.classList.add('is-active');
+        if (imgEl) imgEl.classList.add('lighting-evening');
+        if (noteEl) noteEl.innerText = 'WARM GALLERY EVENING · 2700K';
+      } else {
+        if (dayBtn) dayBtn.classList.add('is-active');
+        if (imgEl) imgEl.classList.add('lighting-daylight');
+        if (noteEl) noteEl.innerText = 'NATURAL DAYLIGHT · 5500K';
+      }
+    }
+
+    function switchMonographStage(stage) {
+      if (!currentActiveProject) return;
+      const mediaList = getProjectActiveMedia(currentActiveProject);
+      const currentItem = mediaList[currentActiveMediaIndex];
+      if (stage === 'cad') {
+        if (!currentItem || currentItem.mediaType !== '2d') {
+          const targetIdx = mediaList.findIndex(m => m.mediaType === '2d');
+          if (targetIdx !== -1) switchModalMediaByIndex(targetIdx, 1);
+          else showUploadToast('⚠️ 이 프로젝트에 포함된 2D 도면이 없습니다.');
+        }
+      } else {
+        if (!currentItem || currentItem.mediaType !== '3d') {
+          const targetIdx = mediaList.findIndex(m => m.mediaType === '3d');
+          if (targetIdx !== -1) switchModalMediaByIndex(targetIdx, -1);
+        }
+      }
+      updateStagePillState(stage);
+    }
+
+    // Inertia Magnetic Preview (requestAnimationFrame Lerp)
+    let magTargetX = 0, magTargetY = 0, magCurX = 0, magCurY = 0, magRafId = null, magActive = false;
+    function showMagneticPreview(src, caption) {
+      const box = document.getElementById('magnetic-preview-box');
+      const img = document.getElementById('magnetic-preview-img');
+      const cap = document.getElementById('magnetic-preview-caption');
+      if (!box || !img || !src) return;
+      img.src = src;
+      if (cap) cap.innerText = caption || 'MONOGRAPH';
+      box.classList.add('is-visible');
+      magActive = true;
+    }
+    function hideMagneticPreview() {
+      const box = document.getElementById('magnetic-preview-box');
+      if (box) box.classList.remove('is-visible');
+      magActive = false;
+    }
+    function initMagneticPreview() {
+      if (window._qlMagneticBound) return;
+      window._qlMagneticBound = true;
+      window.addEventListener('mousemove', (e) => {
+        magTargetX = e.clientX + 28;
+        magTargetY = e.clientY - 110;
+      });
+      const tick = () => {
+        const box = document.getElementById('magnetic-preview-box');
+        if (box) {
+          magCurX += (magTargetX - magCurX) * 0.12;
+          magCurY += (magTargetY - magCurY) * 0.12;
+          const vel = Math.max(-5, Math.min(5, (magTargetX - magCurX) * 0.04));
+          box.style.transform = `translate3d(${magCurX}px, ${magCurY}px, 0) rotate(${vel.toFixed(2)}deg)`;
+        }
+        magRafId = requestAnimationFrame(tick);
+      };
+      magRafId = requestAnimationFrame(tick);
+    }
+
+    function initHeaderScroll() {
+      const hdr = document.getElementById('ql-header');
+      if (!hdr) return;
+      const onScroll = () => {
+        if (window.scrollY > 40) hdr.classList.add('is-scrolled');
+        else hdr.classList.remove('is-scrolled');
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    // 초기화 실행
+    initGalleryTheme();
+    initHeaderScroll();
+    initScrollReveal();
+    initMagneticPreview();
     initPortfolioMode();
   </script>
 
