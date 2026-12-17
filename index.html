@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KIM MYUNG SIK — Quiet Luxury Spatial Monograph</title>
   
-  <!-- Fonts: Cormorant Garamond (Editorial Display), Plus Jakarta Sans & Pretendard (Body), JetBrains Mono (Specs) -->
+  <!-- Fonts: Outfit (Trendy Geometric Display), SUIT (Modern Korean Sans), JetBrains Mono (Specs) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <!-- Pannellum 360 VR Panorama Viewer -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
@@ -21,9 +22,9 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Pretendard', 'Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            display: ['Cormorant Garamond', 'Pretendard', 'sans-serif'],
-            mono: ['JetBrains Mono', 'Pretendard', 'monospace'],
+            sans: ['SUIT', 'Outfit', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Outfit', 'SUIT', 'Pretendard', 'sans-serif'],
+            mono: ['JetBrains Mono', 'SUIT', 'monospace'],
           }
         }
       }
@@ -36,25 +37,25 @@
        ===================================================================== */
     :root,
     html[data-theme="alabaster"] {
-      --bg: #F3F1EC;
-      --bg-sub: #EAE6DF;
-      --text: #181817;
-      --text-muted: #6E6B64;
-      --accent: #9C8765;
-      --hairline: rgba(24, 24, 23, 0.12);
-      --glass: rgba(243, 241, 236, 0.82);
-      --overlay-bg: rgba(243, 241, 236, 0.97);
+      --bg: #D4D5D8;
+      --bg-sub: #C6C8CC;
+      --text: #0B0C0E;
+      --text-muted: #2B2E33;
+      --accent: #1F2125;
+      --hairline: rgba(11, 12, 14, 0.22);
+      --glass: rgba(226, 227, 230, 0.88);
+      --overlay-bg: rgba(226, 227, 230, 0.96);
     }
 
     html[data-theme="obsidian"] {
-      --bg: #0E0E0F;
-      --bg-sub: #161618;
-      --text: #F2EFE9;
-      --text-muted: #8E8B84;
-      --accent: #C5B08E;
-      --hairline: rgba(242, 239, 233, 0.12);
-      --glass: rgba(14, 14, 15, 0.82);
-      --overlay-bg: rgba(14, 14, 15, 0.97);
+      --bg: #151618;
+      --bg-sub: #1E2023;
+      --text: #F7F8FA;
+      --text-muted: #C5C9D1;
+      --accent: #D2D5DC;
+      --hairline: rgba(247, 248, 250, 0.18);
+      --glass: rgba(18, 19, 22, 0.88);
+      --overlay-bg: rgba(18, 19, 22, 0.97);
     }
 
     html {
@@ -65,46 +66,151 @@
     }
 
     body {
-      background-color: var(--bg);
+      background-color: transparent;
       color: var(--text);
-      font-family: 'Pretendard', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      letter-spacing: -0.012em;
+      font-family: 'SUIT', 'Outfit', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.018em;
+      font-weight: 500;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
       transition: background-color 0.65s cubic-bezier(0.16, 1, 0.3, 1), color 0.65s cubic-bezier(0.16, 1, 0.3, 1);
       overflow-x: hidden;
+      position: relative;
+      z-index: 0;
+    }
+    html[data-theme="obsidian"] body {
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
     }
 
-    /* 영문 세리프 + 한글 모던 아키텍처 산세리프(Pretendard) 조화 */
-    .font-display {
-      font-family: 'Cormorant Garamond', 'Pretendard', sans-serif;
+    /* =====================================================================
+       무채색 갈라진 리얼 콘크리트 배경 (Cracked Raw Architectural Concrete)
+       ===================================================================== */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: url('assets/concrete_bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: grayscale(100%) brightness(1.12) contrast(1.08);
+      transform: scale(1.01);
+      pointer-events: none;
+      transition: filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .ql-kr-serif {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-style: normal;
-      font-weight: 500;
+    html[data-theme="obsidian"] body::before {
+      filter: grayscale(100%) brightness(0.34) contrast(1.32);
+    }
+
+    /* 갈라짐 질감은 살리고 글자 가독성을 높이는 무채색 사선 조명 + 소프트 베일 + 입체 비네팅 */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 18% 12%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(ellipse 85% 75% at 86% 88%, rgba(16, 18, 22, 0.22) 0%, rgba(16, 18, 22, 0) 68%),
+        linear-gradient(180deg, rgba(238, 239, 242, 0.24) 0%, rgba(228, 230, 234, 0.28) 50%, rgba(216, 218, 222, 0.26) 100%);
+      box-shadow: inset 0 0 160px rgba(15, 16, 18, 0.26);
+      pointer-events: none;
+      transition: background-image 0.65s ease, box-shadow 0.65s ease;
+    }
+    html[data-theme="obsidian"] body::after {
+      background-image:
+        radial-gradient(ellipse 75% 58% at 18% 10%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 58%),
+        radial-gradient(ellipse 85% 75% at 86% 88%, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0) 70%),
+        linear-gradient(180deg, rgba(12, 13, 16, 0.56) 0%, rgba(14, 15, 18, 0.62) 100%);
+      box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.78);
+    }
+
+    /* 트렌디 컨템포러리 영문(Outfit) + 모던 한글(SUIT) + 3D 양각 입체 타이포그래피 */
+    .font-display {
+      font-family: 'Outfit', 'SUIT', 'Pretendard', sans-serif;
       letter-spacing: -0.025em;
     }
+    .ql-kr-serif {
+      font-family: 'SUIT', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    h1:not(.ql-marble-3d-text),
+    h2:not(.ql-marble-3d-text),
+    h3:not(.ql-marble-3d-text),
+    .font-display:not(.ql-marble-3d-text),
+    .ql-kr-serif {
+      text-shadow:
+        0 -1px 0 rgba(255, 255, 255, 0.75),
+        0 1px 0 rgba(255, 255, 255, 0.55),
+        0 2px 1px rgba(15, 16, 20, 0.18),
+        0 4px 10px rgba(15, 16, 20, 0.14);
+    }
+    html[data-theme="obsidian"] h1:not(.ql-marble-3d-text),
+    html[data-theme="obsidian"] h2:not(.ql-marble-3d-text),
+    html[data-theme="obsidian"] h3:not(.ql-marble-3d-text),
+    html[data-theme="obsidian"] .font-display:not(.ql-marble-3d-text),
+    html[data-theme="obsidian"] .ql-kr-serif {
+      text-shadow:
+        0 -1px 0 rgba(255, 255, 255, 0.2),
+        0 2px 2px rgba(0, 0, 0, 0.92),
+        0 6px 14px rgba(0, 0, 0, 0.75);
+    }
 
-    /* 3D 입체 대리석 질감 히어로 타이포그래피 */
+    /* 히어로 어두운 배너 위 텍스트는 흰 번짐 완전 차단 + 깔끔한 다크 섀도우 */
+    #hero, #hero p, #hero span, #hero button, #hero div, #ql-header:not(.is-scrolled) {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+    #hero h1 {
+      text-shadow: none !important;
+    }
+
+    /* 3D 입체 대리석 질감 히어로 타이포그래피 (선명한 3D 블록 두께감) */
     .ql-marble-3d-text {
-      color: #F2EFE9;
-      background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(20, 18, 16, 0.25) 100%), url('assets/marble_bg.jpg');
+      color: #F4F4F6;
+      text-shadow: none !important;
+      background-image: linear-gradient(170deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 52%, rgba(20, 22, 26, 0.28) 100%), url('assets/marble_bg.jpg');
       background-size: cover;
       background-position: center;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35))
-              drop-shadow(0 3px 0 rgba(34, 30, 26, 0.85))
-              drop-shadow(0 6px 2px rgba(14, 14, 15, 0.75))
-              drop-shadow(0 14px 26px rgba(0, 0, 0, 0.6));
+      filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.42))
+              drop-shadow(0 2px 0 rgba(48, 49, 54, 0.96))
+              drop-shadow(0 4px 0 rgba(28, 29, 33, 0.94))
+              drop-shadow(0 6px 0 rgba(16, 17, 20, 0.9))
+              drop-shadow(0 14px 24px rgba(0, 0, 0, 0.72));
     }
 
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--accent); }
 
-    .ql-bg { background-color: var(--bg); }
-    .ql-bg-sub { background-color: var(--bg-sub); }
+    .ql-bg { background-color: transparent; }
+    .ql-bg-sub {
+      background-color: rgba(232, 234, 238, 0.46);
+      box-shadow: inset 0 20px 40px -24px rgba(15, 16, 18, 0.22), inset 0 -20px 40px -24px rgba(15, 16, 18, 0.16);
+    }
+    html[data-theme="obsidian"] .ql-bg-sub {
+      background-color: rgba(10, 11, 13, 0.54);
+      box-shadow: inset 0 20px 42px -24px rgba(0, 0, 0, 0.75), inset 0 -20px 42px -24px rgba(0, 0, 0, 0.65);
+    }
+    #modal-container {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 60% at 18% 12%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 65%),
+        linear-gradient(135deg, rgba(232, 234, 238, 0.72) 0%, rgba(218, 220, 225, 0.78) 100%),
+        url('assets/concrete_bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    html[data-theme="obsidian"] #modal-container {
+      background-image:
+        radial-gradient(ellipse 80% 60% at 18% 12%, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0) 65%),
+        linear-gradient(135deg, rgba(16, 17, 20, 0.84) 0%, rgba(12, 13, 15, 0.92) 100%),
+        url('assets/concrete_bg.jpg');
+    }
     .ql-text { color: var(--text); }
     .ql-muted { color: var(--text-muted); }
     .ql-accent { color: var(--accent); }
@@ -435,7 +541,21 @@
     @media print {
       html, body, html[data-theme="obsidian"], html[data-theme="obsidian"] body {
         background: #ffffff !important;
+        background-image: none !important;
         color: #181817 !important;
+      }
+      body::before, body::after,
+      html[data-theme="obsidian"] body::before,
+      html[data-theme="obsidian"] body::after {
+        display: none !important;
+        content: none !important;
+        background: none !important;
+      }
+      #print-area, .resume-card-page {
+        background: #ffffff !important;
+      }
+      * {
+        text-shadow: none !important;
       }
       .ql-reveal { opacity: 1 !important; transform: none !important; }
     }
@@ -555,22 +675,22 @@
     <section id="web-hero-section" class="relative w-full h-[100vh] min-h-[640px] overflow-hidden bg-[#0E0E0F]">
       <div id="ql-hero-reel" class="absolute inset-0">
         <div class="ql-hero-slide is-active" data-project="proj-03-perfume" data-label="03 · 향수 팝업스토어 — 메인 전시">
-          <img src="assets/renders/03_향수 팝업스토어/05_메인전시.jpg" alt="향수 팝업스토어 메인 전시" class="kb-right" />
+          <img src="assets/renders/03_향수 팝업스토어/05_메인전시.png" alt="향수 팝업스토어 메인 전시" class="kb-right" />
         </div>
         <div class="ql-hero-slide" data-project="proj-01-bakery" data-label="01 · 베이커리 카페 — 메인 쇼케이스">
-          <img src="assets/renders/01_베이커리 카페/02_베이커리 진열대.jpg" alt="베이커리 카페 진열대" class="kb-left" />
+          <img src="assets/renders/01_베이커리 카페/02_베이커리 진열대.png" alt="베이커리 카페 진열대" class="kb-left" />
         </div>
         <div class="ql-hero-slide" data-project="proj-02-boutique" data-label="02 · 여성 의류 매장 — 1층 전경">
-          <img src="assets/renders/02_의류매장/05_1층 전경.jpg" alt="여성 의류 매장 1층 전경" class="kb-zoom" />
+          <img src="assets/renders/02_의류매장/05_1층 전경.png" alt="여성 의류 매장 1층 전경" class="kb-zoom" />
         </div>
         <div class="ql-hero-slide" data-project="proj-03-perfume" data-label="03 · 향수 팝업스토어 — 갤러리 입구">
-          <img src="assets/renders/03_향수 팝업스토어/01_입구.jpg" alt="향수 팝업스토어 입구" class="kb-left" />
+          <img src="assets/renders/03_향수 팝업스토어/01_입구.png" alt="향수 팝업스토어 입구" class="kb-left" />
         </div>
         <div class="ql-hero-slide" data-project="proj-01-bakery" data-label="01 · 베이커리 카페 — 라운지 &amp; 좌석">
-          <img src="assets/renders/01_베이커리 카페/04_다인석.jpg" alt="베이커리 카페 다인석" class="kb-right" />
+          <img src="assets/renders/01_베이커리 카페/04_다인석.png" alt="베이커리 카페 다인석" class="kb-right" />
         </div>
         <div class="ql-hero-slide" data-project="proj-02-boutique" data-label="02 · 여성 의류 매장 — 버건디 진열대">
-          <img src="assets/renders/02_의류매장/02_가방 진열대.jpg" alt="여성 의류 매장 가방 진열대" class="kb-zoom" />
+          <img src="assets/renders/02_의류매장/02_가방 진열대.png" alt="여성 의류 매장 가방 진열대" class="kb-zoom" />
         </div>
       </div>
       <div id="ql-hero-sheen" class="absolute inset-0 z-[3]"></div>
@@ -657,7 +777,7 @@
           <!-- Left 4:5 Vertical Close-up -->
           <div class="lg:col-span-5 space-y-4 cursor-pointer group" data-parallax="24" onclick="openModal('proj-01-bakery', 'render', 1)">
             <div class="aspect-[4/5] overflow-hidden ql-bg ql-curtain-img">
-              <img src="assets/renders/01_베이커리 카페/02_베이커리 진열대.jpg" alt="Bakery Cafe Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03]" />
+              <img src="assets/renders/01_베이커리 카페/02_베이커리 진열대.png" alt="Bakery Cafe Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03]" />
             </div>
             <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] ql-muted pt-1 ql-reveal">
               <span>PLATE 01 — BAKERY CAFE</span>
@@ -680,7 +800,7 @@
 
             <div class="space-y-4 cursor-pointer group" onclick="openModal('proj-02-boutique', 'render', 0)">
               <div class="aspect-[16/9] overflow-hidden ql-bg ql-curtain-img">
-                <img src="assets/renders/02_의류매장/01_입구.jpg" alt="Womenswear Boutique Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03]" />
+                <img src="assets/renders/02_의류매장/01_입구.png" alt="Womenswear Boutique Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03]" />
               </div>
               <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] ql-muted pt-1 ql-reveal">
                 <span>PLATE 02 — WOMENSWEAR BOUTIQUE FACADE</span>
@@ -694,7 +814,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-6">
           <div class="lg:col-span-7 space-y-4 cursor-pointer group" data-parallax="16" onclick="openModal('proj-03-perfume', 'render', 0)">
             <div class="aspect-[16/9] overflow-hidden ql-bg ql-curtain-img">
-              <img src="assets/renders/03_향수 팝업스토어/01_입구.jpg" alt="Perfume Pop-up Store Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03]" />
+              <img src="assets/renders/03_향수 팝업스토어/01_입구.png" alt="Perfume Pop-up Store Lookbook" class="w-full h-full object-cover group-hover:scale-[1.03]" />
             </div>
             <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] ql-muted pt-1 ql-reveal">
               <span>PLATE 03 — PERFUME POP-UP STORE</span>
@@ -2210,28 +2330,28 @@
         "id": "r1",
         "title": "01. 외부 키오스크 (Exterior Kiosk)",
         "desc": "다크 그레이 석재 외벽에 테이크아웃 창구와 오렌지 선반을 결합해 외부에서도 간편하게 주문할 수 있도록 계획한 외부 키오스크 뷰입니다.",
-        "image": "assets/renders/01_베이커리 카페/01_외부 키오스크.jpg",
+        "image": "assets/renders/01_베이커리 카페/01_외부 키오스크.png",
         "isCustom": true
       },
       {
         "id": "r2",
         "title": "02. 베이커리 진열대 (Bakery Display)",
         "desc": "매장 중앙에 유리 쇼케이스와 오렌지 포인트 하부장을 배치해 시선을 집중시키고, 전면 통유리창을 통해 개방감을 살린 베이커리 진열대 뷰입니다.",
-        "image": "assets/renders/01_베이커리 카페/02_베이커리 진열대.jpg",
+        "image": "assets/renders/01_베이커리 카페/02_베이커리 진열대.png",
         "isCustom": true
       },
       {
         "id": "r3",
         "title": "03. 카운터 (Counter)",
         "desc": "짙은 스톤 질감의 카운터와 듀얼 POS, 후면 스테인리스 대형 냉장고 및 트랙 조명을 일렬로 배치해 제조와 응대 효율을 높인 카운터 뷰입니다.",
-        "image": "assets/renders/01_베이커리 카페/03_카운터.jpg",
+        "image": "assets/renders/01_베이커리 카페/03_카운터.png",
         "isCustom": true
       },
       {
         "id": "r4",
         "title": "04. 다인석 (Seating Zone)",
         "desc": "다크 스톤 벽면의 흑백 액자, 유리 진열장, 그리고 오렌지 라인 포인트가 들어간 붙박이 벤치와 테이블이 어우러진 다인석 공간입니다.",
-        "image": "assets/renders/01_베이커리 카페/04_다인석.jpg",
+        "image": "assets/renders/01_베이커리 카페/04_다인석.png",
         "isCustom": true
       }
     ],
@@ -2282,7 +2402,7 @@
       }
     ],
     "isCustom": true,
-    "panorama": "assets/renders/01_베이커리 카페/베이커리 카페 다이나믹.jpg"
+    "panorama": "assets/renders/01_베이커리 카페/베이커리 카페 다이나믹.png"
   },
   {
     "id": "proj-02-boutique",
@@ -2290,7 +2410,7 @@
     "categoryTag": "상업 · 패션 & 리테일",
     "categoryName": "상업 · 패션 & 리테일",
     "title": "여성 의류 매장",
-    "panorama": "assets/renders/02_의류매장/백화점 다이나믹.jpg",
+    "panorama": "assets/renders/02_의류매장/백화점 다이나믹.png",
     "designer": "김명식",
     "year": "120시간",
     "area": "",
@@ -2317,42 +2437,42 @@
         "id": "r1",
         "title": "01. 입구 (Storefront & Entrance)",
         "desc": "쇼핑몰 복도에서 내부가 한눈에 들어오는 통유리 파사드와 마네킹 쇼윈도를 구성한 매장 입구 뷰입니다.",
-        "image": "assets/renders/02_의류매장/01_입구.jpg",
+        "image": "assets/renders/02_의류매장/01_입구.png",
         "isCustom": true
       },
       {
         "id": "r2",
         "title": "02. 가방 진열대 (Bag Display Zone)",
         "desc": "광택 있는 딥 버건디 컬러의 곡선형·원통형 아일랜드 진열대와 천장 원형 간접등이 조화를 이루는 1층 메인 진열 공간입니다.",
-        "image": "assets/renders/02_의류매장/02_가방 진열대.jpg",
+        "image": "assets/renders/02_의류매장/02_가방 진열대.png",
         "isCustom": true
       },
       {
         "id": "r3",
         "title": "03. VIP룸 및 탈의실 (VIP Room & Fitting Room)",
         "desc": "버건디 암체어와 원형 테이블을 배치한 프라이빗 VIP 상담실과 간접 거울 조명이 적용된 탈의실 공간입니다.",
-        "image": "assets/renders/02_의류매장/03_VIP룸 및 탈의실.jpg",
+        "image": "assets/renders/02_의류매장/03_VIP룸 및 탈의실.png",
         "isCustom": true
       },
       {
         "id": "r4",
         "title": "04. 2층 (Upper Level Display)",
         "desc": "계단 단차 위쪽에 배치된 의류 마네킹 및 주얼리 쇼케이스 존으로, 스모크드 글라스 난간을 통해 1층과 시각적으로 연결됩니다.",
-        "image": "assets/renders/02_의류매장/04_2층.jpg",
+        "image": "assets/renders/02_의류매장/04_2층.png",
         "isCustom": true
       },
       {
         "id": "r5",
         "title": "05. 1층 전경 (1F Overview)",
         "desc": "벽면 의류 행거 디스플레이와 중앙 가방 진열대, 쇼윈도가 한눈에 보이는 1층 전체 전경 뷰입니다.",
-        "image": "assets/renders/02_의류매장/05_1층 전경.jpg",
+        "image": "assets/renders/02_의류매장/05_1층 전경.png",
         "isCustom": true
       },
       {
         "id": "r6",
         "title": "06. 카운터 (Counter & Stairway)",
         "desc": "군더더기 없는 화이트 미니멀 카운터와 단차 공간으로 이어지는 조명 계단 및 난간 디테일을 담은 뷰입니다.",
-        "image": "assets/renders/02_의류매장/06_카운터.jpg",
+        "image": "assets/renders/02_의류매장/06_카운터.png",
         "isCustom": true
       }
     ],
@@ -2436,49 +2556,49 @@
         "id": "r1",
         "title": "01. 입구 (Entrance)",
         "desc": "좌우 대칭 블랙 원기둥 받침대 위 원형 LED 조명으로 향수를 돋보이게 하고, 중앙 레드 카펫과 하부 간접등으로 방문객을 자연스럽게 내부로 이끄는 갤러리형 입구 통로입니다.",
-        "image": "assets/renders/03_향수 팝업스토어/01_입구.jpg",
+        "image": "assets/renders/03_향수 팝업스토어/01_입구.png",
         "isCustom": true
       },
       {
         "id": "r2",
         "title": "02. 퍼스널 센트 존 (Personal Scent Zone)",
         "desc": "화이트 마블 상판의 시향 바와 우드·화이트 바 스툴 6석을 배치하고, 좌측 수직 라인 조명 벽면으로 리듬감을 주어 차분히 향을 탐색할 수 있도록 구성한 퍼스널 센트 존입니다.",
-        "image": "assets/renders/03_향수 팝업스토어/02_ 퍼스널 센트 존.jpg",
+        "image": "assets/renders/03_향수 팝업스토어/02_ 퍼스널 센트 존.png",
         "isCustom": true
       },
       {
         "id": "r3",
         "title": "03. 향수 제작 체험 (Perfume Making Zone)",
         "desc": "곡선형 블랙·마블 체험 테이블 위로 천장 라인 조명을 길게 배치하고, 벽면 기하학 백라이트 간접등으로 몰입감 있는 조향 체험 분위기를 완성한 공간입니다.",
-        "image": "assets/renders/03_향수 팝업스토어/03_향수 제작 체험.jpg",
+        "image": "assets/renders/03_향수 팝업스토어/03_향수 제작 체험.png",
         "isCustom": true
       },
       {
         "id": "r4",
         "title": "04. 카운터 및 진열대 (Counter & Display)",
         "desc": "벽면 MEN’S FRAGRANCE 백라이트 사인과 곡선형 아일랜드 카운터·진열대를 중심으로, 바이크 오브제와 스포트라이트 월을 더해 남성적 브랜드 무드를 강조한 공간입니다.",
-        "image": "assets/renders/03_향수 팝업스토어/04_카운터 및 진열대.jpg",
+        "image": "assets/renders/03_향수 팝업스토어/04_카운터 및 진열대.png",
         "isCustom": true
       },
       {
         "id": "r5",
         "title": "05. 메인 전시 (Main Exhibition)",
         "desc": "푸른 수공간(워터 피처)을 품은 원형 화이트 마블 단상과 블랙 아치형 LED 프레임이 어우러져 핵심 향수 보틀을 상징적인 오브제처럼 연출한 메인 전시 존입니다.",
-        "image": "assets/renders/03_향수 팝업스토어/05_메인전시.jpg",
+        "image": "assets/renders/03_향수 팝업스토어/05_메인전시.png",
         "isCustom": true
       },
       {
         "id": "r6",
         "title": "06. 거울방 입구 및 굿즈존 (Mirror Room Entrance & Goods Zone)",
         "desc": "곡면 콘크리트 외벽의 출입구 좌우로 시계·액세서리와 향수 굿즈 진열대를 대칭 배치하고, 개구부 너머 거울방 내부가 엿보이도록 기대감을 유도한 공간입니다.",
-        "image": "assets/renders/03_향수 팝업스토어/06_거울방 입구 및 굿즈존.jpg",
+        "image": "assets/renders/03_향수 팝업스토어/06_거울방 입구 및 굿즈존.png",
         "isCustom": true
       },
       {
         "id": "r7",
         "title": "07. 거울방 (Mirror Room)",
         "desc": "사방 블랙 미러 벽면과 수직 라인 조명이 만드는 무한 반사 공간 속에 대형 향수 조형물을 배치해 압도적인 피날레 경험을 선사하는 거울방 뷰입니다.",
-        "image": "assets/renders/03_향수 팝업스토어/07_거울방.jpg",
+        "image": "assets/renders/03_향수 팝업스토어/07_거울방.png",
         "isCustom": true
       }
     ],
@@ -2650,7 +2770,7 @@
       }
     ],
     "isCustom": true,
-    "panorama": "assets/renders/03_향수 팝업스토어/Panorama.jpg"
+    "panorama": "assets/renders/03_향수 팝업스토어/Panorama.png"
   }
 ];
 
@@ -2850,9 +2970,86 @@
     }
 
     // ========================================================
+    // ⭐️ [이력서 · 자기소개서 PDF 다운로드 비밀번호 잠금 (해시 검증)] ⭐️
+    function _hashResumePin(str) {
+      let h = 2166136261;
+      const s = 'kms-dossier-2026:' + String(str || '').trim();
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    function openResumePinModal() {
+      let modal = document.getElementById('resume-pin-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'resume-pin-modal';
+        modal.className = 'fixed inset-0 z-[120] hidden items-center justify-center bg-black/65 backdrop-blur-sm px-4';
+        modal.innerHTML = `
+          <div class="w-full max-w-sm bg-white text-stone-900 border border-stone-300 shadow-2xl p-6 space-y-5" onclick="event.stopPropagation()">
+            <div class="space-y-1.5 border-b border-stone-200 pb-3">
+              <div class="text-[10px] font-mono uppercase tracking-[0.22em] text-stone-500">PROTECTED DOSSIER</div>
+              <h3 class="text-lg font-bold tracking-tight text-stone-900" style="text-shadow:none;">이력서 · 자기소개서 비밀번호 확인</h3>
+              <p class="text-xs text-stone-600 leading-relaxed" style="text-shadow:none;">개인정보 보호를 위해 비밀번호를 입력해 주세요.</p>
+            </div>
+            <div class="space-y-2">
+              <input id="resume-pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호 입력"
+                class="w-full px-3.5 py-2.5 text-sm font-mono tracking-[0.25em] border border-stone-300 focus:border-stone-900 focus:outline-none bg-stone-50 text-stone-900" />
+              <p id="resume-pin-error" class="hidden text-xs text-red-600 font-medium" style="text-shadow:none;">비밀번호가 일치하지 않습니다.</p>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button type="button" onclick="closeResumePinModal()" class="px-4 py-2 text-xs font-mono border border-stone-300 text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer">취소</button>
+              <button type="button" onclick="submitResumePin()" class="px-5 py-2 text-xs font-mono bg-stone-900 text-white hover:bg-stone-700 transition-colors cursor-pointer">확인 및 다운로드</button>
+            </div>
+          </div>
+        `;
+        modal.addEventListener('click', closeResumePinModal);
+        document.body.appendChild(modal);
+        const inp = modal.querySelector('#resume-pin-input');
+        inp.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); submitResumePin(); }
+          if (e.key === 'Escape') { e.preventDefault(); closeResumePinModal(); }
+        });
+      }
+      const inp = document.getElementById('resume-pin-input');
+      const err = document.getElementById('resume-pin-error');
+      if (inp) inp.value = '';
+      if (err) err.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => inp && inp.focus(), 50);
+    }
+
+    function closeResumePinModal() {
+      const modal = document.getElementById('resume-pin-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function submitResumePin() {
+      const inp = document.getElementById('resume-pin-input');
+      const err = document.getElementById('resume-pin-error');
+      const val = inp ? inp.value : '';
+      if (_hashResumePin(val) === 'a6977143') {
+        closeResumePinModal();
+        generatePDF('resume', true);
+      } else {
+        if (err) err.classList.remove('hidden');
+        if (inp) { inp.value = ''; inp.focus(); }
+      }
+    }
+
     // ⭐️ [A4 다권 구성 PDF 생성 엔진: 단독 대형 뷰 & 충실한 1장 이력서] ⭐️
     // ========================================================
-    function generatePDF(type) {
+    function generatePDF(type, _resumeUnlocked) {
+      if (type !== 'portfolio' && !_resumeUnlocked) {
+        openResumePinModal();
+        return;
+      }
       const printArea = document.getElementById('print-area');
       const dynamicStyle = document.getElementById('dynamic-print-style');
       
@@ -3146,15 +3343,23 @@
                 </div>
 
                 <!-- 하단 정보 바 -->
-                <div class="border-t border-stone-300 pt-1.5 flex justify-between items-center text-xs font-mono text-stone-600">
-                  <div class="flex items-center gap-3 text-[10.5px]">
-                    <span class="text-stone-900 font-bold">기획 콘셉트:</span>
-                    <span class="font-sans font-light text-stone-800 truncate max-w-xl">${p.concept || ''}</span>
+                <div class="border-t border-stone-300 pt-1.5 flex justify-between items-start gap-4 text-xs font-mono text-stone-600">
+                  <div class="flex items-baseline gap-2 text-[10px] min-w-0 flex-1">
+                    <span class="text-stone-900 font-bold whitespace-nowrap shrink-0">기획 콘셉트 :</span>
+                    <span class="font-sans font-normal text-stone-800 leading-snug break-keep">${
+                      p.id === 'proj-01-bakery'
+                        ? '다크 그레이 스톤·테라조 베이스에 오렌지 포인트 컬러와 효율적 순환 동선을 결합한 모던 베이커리 카페'
+                        : p.id === 'proj-02-boutique'
+                        ? '베이지 스톤·육각 대리석 바닥에 딥 버건디 곡선 진열대와 2층 VIP 스킵플로어를 구성한 여성 의류 부티크'
+                        : p.id === 'proj-03-perfume'
+                        ? '다크 콘크리트·블랙 마블 베이스에 빛·반사 연출과 체험형 순환 동선을 결합한 100평 남성 향수 팝업스토어'
+                        : (p.concept || '').split('\n')[0]
+                    }</span>
                   </div>
-                  <div class="flex items-center gap-3 text-[10px] text-stone-500 shrink-0">
+                  <div class="flex items-center gap-2.5 text-[9.5px] text-stone-500 shrink-0 whitespace-nowrap pt-0.5">
                     <span>면적: <strong>${p.area || '-'}</strong></span>
                     <span>|</span>
-                    <span>활용 소프트웨어: <strong>${(p.tools || []).slice(0, 3).join(', ')}</strong></span>
+                    <span>활용 툴: <strong>${(p.tools || []).slice(0, 3).join(', ')}</strong></span>
                     <span>|</span>
                     <span>지원자: <strong>${applicantName}</strong></span>
                   </div>
@@ -4160,9 +4365,14 @@
       const swEl = document.getElementById('web-profile-software');
       if (swEl && RESUME_DATA.software) {
         swEl.innerHTML = RESUME_DATA.software.map(s => `
-          <div class="bg-white p-2.5 border border-stone-200">
-            <div class="flex justify-between font-mono mb-1"><span>${s.name}</span><span class="font-bold">${s.level}%</span></div>
-            <div class="w-full bg-stone-100 h-1.5"><div class="bg-stone-900 h-1.5" style="width: ${s.level}%"></div></div>
+          <div class="py-2.5 border-b border-current/20">
+            <div class="flex justify-between items-baseline font-mono mb-2 ql-text">
+              <span class="font-medium tracking-tight">${s.name}</span>
+              <span class="text-[11px] ql-muted font-semibold">${s.level}%</span>
+            </div>
+            <div class="w-full h-[2px] bg-current/15 overflow-hidden">
+              <div class="h-full bg-[var(--text)] transition-all duration-700" style="width: ${s.level}%"></div>
+            </div>
           </div>
         `).join('');
       }
@@ -4484,7 +4694,7 @@
           scaleBadge.className = "px-2 py-0.5 bg-stone-800 md:bg-stone-900 text-white font-mono font-bold text-[10.5px] sm:text-[11px] shrink-0";
         } else {
           imgEl.className = "w-full h-full object-contain bg-white p-0";
-          tagEl.innerHTML = `<span>한국 실내건축 국가기술표준 도면 (${item.drawingIndex + 1}/${activeDrawingsCount}) · ${item.title}</span>`;
+          tagEl.innerHTML = `<span>${item.title} (${item.drawingIndex + 1}/${activeDrawingsCount})</span>`;
           tagEl.className = "hidden sm:flex absolute bottom-4 right-4 bg-stone-900 text-white text-xs px-3.5 py-1.5 font-mono border border-stone-700 shadow-md font-bold z-10 items-center gap-2";
 
           scaleBadge.innerText = item.scale;
