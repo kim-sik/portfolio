@@ -835,6 +835,40 @@
             </button>
           </div>
         </div>
+
+        <!-- Spatial Film Showcase (Project 03 — Perfume Pop-up Store 56s) -->
+        <div class="pt-10 sm:pt-14 ql-hairline-t space-y-6 ql-reveal">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-[0.24em] ql-accent block mb-2">SPATIAL FILM · 00:56</span>
+              <h3 class="ql-kr-serif text-2xl sm:text-3xl font-normal ql-text leading-snug break-keep">
+                향수 팝업스토어 <span class="ql-accent">공간 투어 필름</span>
+              </h3>
+            </div>
+            <button
+              type="button"
+              onclick="openVideoModal('perfume_popup_film.mp4', '03. 향수 팝업스토어 — 공간 소개 영상')"
+              class="self-start sm:self-auto px-4 py-2 text-[11px] font-mono uppercase tracking-[0.16em] border border-current/30 ql-text hover:bg-[var(--text)] hover:text-[var(--bg)] transition-colors cursor-pointer"
+            >
+              시네마 모드로 크게 보기 ↗
+            </button>
+          </div>
+          <div class="relative aspect-[16/9] w-full bg-black overflow-hidden border border-current/20 shadow-2xl">
+            <video
+              id="main-perfume-film"
+              src="perfume_popup_film.mp4"
+              poster="03_향수 팝업스토어/05_메인전시.jpg"
+              controls
+              playsinline
+              preload="metadata"
+              class="w-full h-full object-cover"
+            ></video>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.16em] ql-muted">
+            <span>FILM 03 — MEN'S FRAGRANCE POP-UP STORE WALKTHROUGH</span>
+            <span class="ql-accent">FULL HD · 56 SEC · D5 RENDER</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -996,6 +1030,9 @@
               </button>
               <button id="modal-btn-vr-tour" type="button" onclick="if(currentActiveProject) openPanoramaModal(currentActiveProject.id)" class="hidden flex items-center gap-2 px-4 py-1.5 text-[11px] font-mono tracking-[0.12em] bg-[var(--accent)] text-white hover:opacity-90 transition-opacity cursor-pointer">
                 <span>360° VR 공간 둘러보기 ↗</span>
+              </button>
+              <button id="modal-btn-video-tour" type="button" onclick="if(currentActiveProject && currentActiveProject.video) openVideoModal(currentActiveProject.video, currentActiveProject.title + ' — 공간 소개 영상')" class="hidden flex items-center gap-2 px-4 py-1.5 text-[11px] font-mono tracking-[0.12em] border border-current/35 ql-text hover:bg-[var(--text)] hover:text-[var(--bg)] transition-colors cursor-pointer">
+                <span>공간 소개 영상 ▶</span>
               </button>
             </div>
 
@@ -2770,7 +2807,8 @@
       }
     ],
     "isCustom": true,
-    "panorama": "03_향수 팝업스토어/Panorama.jpg"
+    "panorama": "03_향수 팝업스토어/Panorama.jpg",
+    "video": "perfume_popup_film.mp4"
   }
 ];
 
@@ -2970,6 +3008,69 @@
     }
 
     // ========================================================
+    // ⭐️ [시네마틱 공간 소개 영상 모달] ⭐️
+    function openVideoModal(videoSrc, titleText) {
+      // 메인 페이지 인라인 영상이 재생 중이면 일시정지
+      const inlineVid = document.getElementById('main-perfume-film');
+      if (inlineVid && !inlineVid.paused) inlineVid.pause();
+
+      let modal = document.getElementById('spatial-video-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'spatial-video-modal';
+        modal.className = 'fixed inset-0 z-[130] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4 sm:p-8';
+        modal.innerHTML = `
+          <div class="w-full max-w-5xl space-y-3" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between text-white/90">
+              <div class="space-y-0.5">
+                <div class="text-[10px] font-mono uppercase tracking-[0.24em] text-stone-400">SPATIAL FILM SHOWCASE</div>
+                <h3 id="spatial-video-title" class="text-sm sm:text-base font-medium tracking-tight text-white" style="text-shadow:none;">공간 소개 영상</h3>
+              </div>
+              <button type="button" onclick="closeVideoModal()" class="px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.16em] border border-white/30 text-white hover:bg-white hover:text-black transition-colors cursor-pointer">
+                CLOSE (ESC)
+              </button>
+            </div>
+            <div class="aspect-[16/9] w-full bg-black border border-white/15 shadow-2xl overflow-hidden">
+              <video id="spatial-video-player" controls playsinline class="w-full h-full object-contain bg-black"></video>
+            </div>
+          </div>
+        `;
+        modal.addEventListener('click', closeVideoModal);
+        document.body.appendChild(modal);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeVideoModal();
+          }
+        });
+      }
+      const titleEl = document.getElementById('spatial-video-title');
+      const player = document.getElementById('spatial-video-player');
+      if (titleEl) titleEl.innerText = titleText || '공간 소개 영상';
+      if (player) {
+        if (player.getAttribute('src') !== videoSrc) {
+          player.setAttribute('src', videoSrc);
+        }
+        player.currentTime = 0;
+        const playPromise = player.play();
+        if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('spatial-video-modal');
+      const player = document.getElementById('spatial-video-player');
+      if (player) {
+        player.pause();
+        player.currentTime = 0;
+      }
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
     // ⭐️ [이력서 · 자기소개서 PDF 다운로드 비밀번호 잠금 (해시 검증)] ⭐️
     function _hashResumePin(str) {
       let h = 2166136261;
@@ -4528,6 +4629,13 @@
       if (vrBtn) {
         if (p.panorama) vrBtn.classList.remove('hidden');
         else vrBtn.classList.add('hidden');
+      }
+
+      // Spatial Film Video Button Toggle
+      const videoBtn = document.getElementById('modal-btn-video-tour');
+      if (videoBtn) {
+        if (p.video) videoBtn.classList.remove('hidden');
+        else videoBtn.classList.add('hidden');
       }
 
       // 3-Stage Process / Lighting Pill Reset
